@@ -1,10 +1,10 @@
-<!-- © FNW Advisory & Partners — LST Studio Builder v5.7.1 (Responsivo Independente Mobile/Tablet/Desktop) -->
+<!-- © FNW Advisory & Partners — LST Studio Builder v5.7.3 (Responsivo Independente Mobile/Tablet/Desktop) -->
 <!doctype html>
 <html lang="pt-BR" class="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LST Studio v5.7.1 (FNW Ecosystem)</title>
+<title>LST Studio v5.7.3 (FNW Ecosystem)</title>
 
 <!-- Google Fonts & Tailwind -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
 
 <style>
 /* ========================================================
-   ARQUITETURA DE TEMAS DO STUDIO BUILDER v5.7.1 (FULL LAYOUT)
+   ARQUITETURA DE TEMAS DO STUDIO BUILDER v3.2 (FULL LAYOUT)
    ======================================================== */
 :root {
   /* Layout & Superfícies (Modo Escuro Padrão) */
@@ -2984,7 +2984,7 @@ html[data-theme-mode="light"] #card-qualification-logic-header .btn-logic-balanc
       <img src="https://d1yei2z3i6k35z.cloudfront.net/3119789/69971d1031628_FNWNEWLogo_26.png" alt="FNW Logo" class="h-[42px] w-auto object-contain drop-shadow-[0_0_10px_rgba(147,107,255,0.45)] transition hover:scale-105" />
       <div class="flex items-center gap-2">
         <h1 class="font-black text-base text-white tracking-tight leading-none"><span class="text-white">LST</span> <span class="theme-accent-text" id="header-branding-title" style="color:var(--theme-c1,#3b82f6)">Studio</span></h1>
-        <span id="header-version-badge" class="px-2 py-0.5 rounded-full text-[10px] font-black font-mono shadow-sm transition-all" style="background: rgba(var(--theme-c1-rgb, 59, 130, 246), 0.15); border: 1px solid rgba(var(--theme-c1-rgb, 59, 130, 246), 0.5); color: var(--theme-c1, #60a5fa);">v5.7.1</span>
+        <span id="header-version-badge" class="px-2 py-0.5 rounded-full text-[10px] font-black font-mono shadow-sm transition-all" style="background: rgba(var(--theme-c1-rgb, 59, 130, 246), 0.15); border: 1px solid rgba(var(--theme-c1-rgb, 59, 130, 246), 0.5); color: var(--theme-c1, #60a5fa);">v5.7.3</span>
       </div>
     </div>
 
@@ -4582,10 +4582,15 @@ html[data-theme-mode="light"] #card-qualification-logic-header .btn-logic-balanc
                     <p class="text-[10px] text-neutral-400">Controle o tamanho da logo, exibição do nome da marca e posição no cabeçalho.</p>
                   </div>
                 </div>
-                <button type="button" onclick="document.getElementById('cfg-logo-file').click()" class="text-[11px] font-bold flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition cursor-pointer shadow-sm hover:opacity-90" style="background-color: var(--theme-c1, #2563eb); color: #ffffff;" title="Fazer upload de imagem da logo">
-                  <span>📂 Subir Arquivo</span>
-                </button>
-                <input type="file" id="cfg-logo-file" accept="image/*" class="hidden" onchange="handleLogoUpload(this)">
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="generateSvgLogoForBrand()" class="text-[11px] font-bold flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition cursor-pointer shadow-sm border border-blue-500/40 bg-blue-500/15 hover:bg-blue-500/25 text-blue-300" title="Criar ou atualizar Logo Vetorial SVG dinâmico alinhado à cor primária da marca">
+                    <span>✨ Criar Logo SVG</span>
+                  </button>
+                  <button type="button" onclick="document.getElementById('cfg-logo-file').click()" class="text-[11px] font-bold flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition cursor-pointer shadow-sm hover:opacity-90" style="background-color: var(--theme-c1, #2563eb); color: #ffffff;" title="Fazer upload de imagem da logo (PNG, JPG ou SVG)">
+                    <span>📂 Subir Arquivo</span>
+                  </button>
+                </div>
+                <input type="file" id="cfg-logo-file" accept="image/*,.svg" class="hidden" onchange="handleLogoUpload(this)">
               </div>
 
               <!-- Input de URL da Logo -->
@@ -4845,6 +4850,45 @@ html[data-theme-mode="light"] #card-qualification-logic-header .btn-logic-balanc
                   <button type="button" onclick="sendPreviewCommand('openDrawer')" class="tool-btn !py-1.5 !px-3 !text-xs">
                     <span>👁️</span> Ver Drawer
                   </button>
+                </div>
+              </div>
+
+              <!-- CONTROLE DO BOTÃO FLUTUANTE (OPCIONAL & DISCRETO v5.7.3) -->
+              <div class="p-3.5 bg-neutral-900/90 rounded-xl border border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="cfg-drawer-show-fab" class="sr-only peer" onchange="updateDrawerFromInputs()" checked>
+                    <div class="w-9 h-5 bg-neutral-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-neutral-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+                  </label>
+                  <div>
+                    <span class="text-xs font-bold text-neutral-200 block">Exibir Botão Flutuante (Guia &amp; FAQ)</span>
+                    <span class="text-[10px] text-neutral-400">Torne o botão visível ou oculte-o mantendo o drawer acessível na desqualificação</span>
+                  </div>
+                </div>
+
+                <!-- SELETOR DE ESTILO E POSIÇÃO DO BOTÃO FLUTUANTE (v5.7.3) -->
+                <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                  <div class="flex items-center gap-1.5 bg-black/50 p-1 rounded-lg border border-neutral-800" id="drawer-fab-style-container">
+                    <button type="button" id="btn-fab-style-compact" onclick="setDrawerFabStyle('compact')" class="px-2.5 py-1 rounded text-[11px] font-bold transition flex items-center gap-1 cursor-pointer bg-neutral-800 text-white shadow-sm border border-neutral-700" title="Botão circular minimalista com apenas o '+'">
+                      <span class="font-mono text-sm leading-none font-black">+</span>
+                      <span>Discreto (Apenas "+")</span>
+                    </button>
+                    <button type="button" id="btn-fab-style-full" onclick="setDrawerFabStyle('full')" class="px-2.5 py-1 rounded text-[11px] font-medium transition flex items-center gap-1 cursor-pointer text-neutral-400 hover:text-white" title="Botão expandido tradicional com texto">
+                      <span>📖</span>
+                      <span>Completo ("Guia &amp; FAQ")</span>
+                    </button>
+                  </div>
+
+                  <div class="flex items-center gap-1 bg-black/50 p-1 rounded-lg border border-neutral-800" id="drawer-fab-position-container">
+                    <button type="button" id="btn-fab-pos-center" onclick="setDrawerFabPosition('center')" class="px-2 py-1 rounded text-[11px] font-bold transition flex items-center gap-1 cursor-pointer bg-neutral-800 text-white shadow-sm border border-neutral-700" title="Posicionado no centro inferior (evita sobreposição com o botão Próxima)">
+                      <span>⏺️</span>
+                      <span>Centro</span>
+                    </button>
+                    <button type="button" id="btn-fab-pos-right" onclick="setDrawerFabPosition('right')" class="px-2 py-1 rounded text-[11px] font-medium transition flex items-center gap-1 cursor-pointer text-neutral-400 hover:text-white" title="Posicionado no canto inferior direito">
+                      <span>➡️</span>
+                      <span>Direita</span>
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -6995,7 +7039,7 @@ html[data-theme-mode="light"] #card-qualification-logic-header .btn-logic-balanc
       </span>
       <div class="h-3 w-[1px] bg-neutral-800 hidden sm:block"></div>
       <span class="text-[10px] text-emerald-400/90 font-mono font-bold flex items-center gap-1">
-        <span>&#9889;</span> LST Engine v5.7.1 • GTM Pro & Netlify Deploy Ativos
+        <span>&#9889;</span> LST Engine v5.7.3 • GTM Pro & Netlify Deploy Ativos
       </span>
     </div>
   </footer>
@@ -8839,7 +8883,7 @@ html[data-theme-mode="light"] #card-qualification-logic-header .btn-logic-balanc
       <div id="cf-panel-planilha" class="space-y-4 hidden">
         <div class="cf-hero-card p-4 sm:p-5 rounded-2xl space-y-3.5">
           <h4 class="cf-card-title text-xs font-black uppercase tracking-wide flex items-center gap-2">
-            <span>⭐</span> A Regra de Ouro do Google Apps Script (Code.gs 5.7.1)
+            <span>⭐</span> A Regra de Ouro do Google Apps Script (Code.gs 5.7.3)
           </h4>
           <p class="cf-card-desc text-xs leading-relaxed font-semibold">
             Você só precisa abrir o editor do Google Apps Script e colar o código <span class="cf-check-pos underline font-black">UMA ÚNICA VEZ</span> por planilha nova!
@@ -8946,7 +8990,7 @@ html[data-theme-mode="light"] #card-qualification-logic-header .btn-logic-balanc
 
       <!-- RODAPÉ DO MODAL -->
       <div class="border-t cf-footer-border pt-4 flex justify-between items-center flex-wrap gap-3">
-        <span class="cf-footer-text text-xs font-mono font-medium">FNW LST ECOSYSTEM v5.7.1 &bull; Arquitetura Desacoplada</span>
+        <span class="cf-footer-text text-xs font-mono font-medium">FNW LST ECOSYSTEM v5.7.3 &bull; Arquitetura Desacoplada</span>
         <div class="flex items-center gap-2">
           <button type="button" onclick="openGoogleAppsScriptModal()" class="cf-btn-secondary px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5">
             <span>📄</span> Ver Script Code.gs
@@ -9307,16 +9351,24 @@ function normalizeDrawer(dr, fallbackText) {
 
   if (dr && typeof dr === 'object') {
     return {
+      enabled: dr.enabled !== false,
+      showFab: dr.showFab !== undefined ? (dr.showFab === true || dr.showFab === 'true') : (dr.showButton !== undefined ? (dr.showButton === true || dr.showButton === 'true') : true),
+      fabStyle: (dr.fabStyle === 'full') ? 'full' : 'compact',
+      fabPosition: (dr.fabPosition === 'right') ? 'right' : 'center',
       title: dr.title || "DIRETRIZES DE ENTRADA & QUALIFICAÇÃO",
-      intro: dr.intro || fallbackText || "Se a sua empresa direciona tráfego sem filtro prévio, seu time comercial perde horas preciosas com curiosos.",
+      intro: dr.intro || dr.subtitle || fallbackText || "Se a sua empresa direciona tráfego sem filtro prévio, seu time comercial perde horas preciosas com curiosos.",
       videoUrl: dr.videoUrl || "",
-      points: Array.isArray(dr.points) && dr.points.length >= 3 ? dr.points : defaultPoints,
+      points: (Array.isArray(dr.points) && dr.points.length >= 3) ? dr.points : ((Array.isArray(dr.topics) && dr.topics.length >= 3) ? dr.topics : defaultPoints),
       conclusion: dr.conclusion || "Ajuste a maturidade da sua entrada comercial e repita este diagnóstico quando sua operação estiver pronta para receber apenas clientes qualificados."
     };
   }
 
   const txt = typeof dr === 'string' ? dr : (fallbackText || "");
   return {
+    enabled: true,
+    showFab: true,
+    fabStyle: 'compact',
+    fabPosition: 'center',
     title: "DIRETRIZES DE ENTRADA & QUALIFICAÇÃO",
     intro: txt || "Se a sua empresa direciona tráfego sem filtro prévio, seu time comercial perde horas preciosas com curiosos.",
     videoUrl: "",
@@ -9786,7 +9838,7 @@ var PRESETS = {
     primaryColor: "#936bff",
     whatsapp: "5548999129069",
     minScore: 65,
-    webhook: "https://script.google.com/macros/s/AKfycbwhwMwFmO9En72dHY99hdR-gziISZWlqtFi30ys4G-HBeV6rK-dlh-BaNADz39U4DNO/exec",
+    webhook: "https://script.google.com/macros/s/AKfycby9YpRN5cwZWh8stTUsMegwvjWOdzRaSircwjq6j7E1Rjx20Vjwteqc6KAaVx8R4hZoQg/exec",
     headline: "SOMENTE LEADS QUALIFICADOS: DA SUA BIO DO INSTAGRAM E SITE DIRETO NO SEU WHATSAPP.",
     subheadline: "Nós separamos os curiosos dos clientes prontos para comprar, e os entregamos mastigados para a sua equipe.",
     subtext2: "Isso é inteligência comercial pura e direta. Responda a este raio-x em menos de 3 minutos, experimente nossa tecnologia e veja os resultados aparecerem em 3 dias.",
@@ -10338,7 +10390,7 @@ var PRESETS = {
   }
 };
 
-const STUDIO_VERSION = "5.7.1";
+const STUDIO_VERSION = "5.7.3";
 var currentConfig = JSON.parse(JSON.stringify(PRESETS.fnw_b2b));
 let activeMicroIaQuestionIndex = null;
 let currentPreviewDevice = 'mobile';
@@ -17185,7 +17237,7 @@ function closePrivacyPreviewModal() {
   document.getElementById('modal-privacy-preview').classList.remove('open');
 }
 
-const GOOGLE_APPS_SCRIPT_TEMPLATE = "/**\n * ============================================================================\n * FNW LST Studio v5.7.1 — Script Master Unificado (CRM de Leads + Publicador LST)\n * ============================================================================\n * SCRIPT DEFINITIVO PARA A SUA PLANILHA GOOGLE DE LEADS & CRM:\n * \n * 1. VIA DE GRAVAÇÃO (doPost):\n *    - Salva os leads do quiz em tempo real na aba \"Leads_LST\" ou \"Leads\".\n *    - Cria cabeçalhos dinâmicos com fundo escuro (#0f172a) e texto em negrito.\n *    - Cria automaticamente uma coluna para CADA PERGUNTA respondida (P1, P2...).\n *    - Salva Score, Status (com cores verde/vermelho), Status_CRM, UTMs e Resumo.\n *    - Suporta publicação de qualificadores direto pelo LST Studio (action: \"publicar_lst\").\n * \n * 2. VIA DE LEITURA & HOSPEDAGEM (doGet):\n *    - Retorna a lista completa de leads para o Painel de CRM & Kanban do Studio.\n *    - Hospeda e exibe a página interativa do qualificador online na nuvem do Google\n *      quando acessado pelo link com ?lst=sua_marca ou link direto.\n * ============================================================================\n */\n\nfunction doPost(e) {\n  try {\n    var raw = (e && e.postData && e.postData.contents) ? e.postData.contents : \"{}\";\n    var data = {};\n    try {\n      data = typeof raw === \"string\" ? JSON.parse(raw) : raw;\n    } catch(err) {\n      data = {};\n    }\n\n    // Mescla parâmetros da URL e campos de formulário (e.parameter) se existirem\n    if (e && e.parameter) {\n      for (var k in e.parameter) {\n        if (!data[k]) data[k] = e.parameter[k];\n      }\n    }\n\n    // Suporte a envio de dados via formulário invisível (campo postData anti-CORS)\n    if (data.postData && typeof data.postData === \"string\") {\n      try {\n        var parsedPost = JSON.parse(data.postData);\n        data = Object.assign(data, parsedPost);\n      } catch(pe) {}\n    }\n\n    var action = (data.action || (e && e.parameter && e.parameter.action) || \"\").trim();\n\n    // ROTA 1: PUBLICAR QUALIFICADOR LST ONLINE\n    if (action === \"publicar_lst\") {\n      return salvarEPublicarLST(data, e);\n    }\n\n    // ROTA 2: GRAVAÇÃO DE LEADS NO CRM (PADRÃO)\n    var ss = SpreadsheetApp.getActiveSpreadsheet();\n    var requestedAba = (data.aba || data.sheet || (e && e.parameter && (e.parameter.aba || e.parameter.sheet)) || \"\").trim();\n    var sheet = obterOuEncontrarAbaLeads(ss, requestedAba) || ss.getActiveSheet();\n    \n    // 1. Extrair mapa de dados dinâmico do lead (com perguntas P1, P2, etc.)\n    var leadMap = extrairMapaDeDados(data);\n    \n    // 2. Se a planilha estiver vazia, cria os cabeçalhos com base no lead\n    if (sheet.getLastRow() === 0) {\n      criarCabecalhosDinamicos(sheet, leadMap);\n    } else {\n      garantirColunasExistentes(sheet, leadMap);\n    }\n    \n    // 3. Monta a linha baseada na ordem real dos cabeçalhos da Linha 1\n    var headerRow = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];\n    var novaLinha = headerRow.map(function(h) {\n      var val = leadMap[h];\n      if (val !== undefined && val !== null) return val;\n      var normH = (h || \"\").toString().toLowerCase().trim();\n      for (var k in leadMap) {\n        if (normH === k.toLowerCase().trim()) return leadMap[k];\n      }\n      return \"\";\n    });\n    \n    sheet.appendRow(novaLinha);\n    var lastRow = sheet.getLastRow();\n    \n    // 4. Formata visualmente a linha (Score e Status com cores de destaque)\n    for (var c = 0; c < headerRow.length; c++) {\n      var hTitle = (headerRow[c] || \"\").toString().toLowerCase();\n      if (hTitle.indexOf(\"status\") >= 0 && hTitle.indexOf(\"crm\") < 0) {\n        var statusCell = sheet.getRange(lastRow, c + 1);\n        if (data.status_qualificacao === \"QUALIFICADO\") {\n          statusCell.setBackground(\"#dcfce7\").setFontColor(\"#15803d\").setFontWeight(\"bold\");\n        } else if ((data.status_qualificacao || \"\").indexOf(\"KNOCKOUT\") >= 0 || (data.status_qualificacao || \"\").indexOf(\"DESQUALIFICADO\") >= 0) {\n          statusCell.setBackground(\"#fee2e2\").setFontColor(\"#b91c1c\").setFontWeight(\"bold\");\n        } else {\n          statusCell.setBackground(\"#f1f5f9\").setFontColor(\"#475569\").setFontWeight(\"bold\");\n        }\n      } else if (hTitle.indexOf(\"score\") >= 0) {\n        sheet.getRange(lastRow, c + 1).setFontWeight(\"bold\").setHorizontalAlignment(\"center\");\n      }\n    }\n    \n    return responderJSON({\n      success: true,\n      row: lastRow,\n      message: \"Lead registrado com sucesso na aba '\" + sheet.getName() + \"'!\"\n    }, e);\n\n  } catch (err) {\n    return responderJSON({ success: false, error: err.message }, e);\n  }\n}\n\nfunction doGet(e) {\n  try {\n    // 1. Se for acesso para visualizar o qualificador publicado na Web\n    if (e && e.parameter && (e.parameter.lst || e.parameter.view === \"lst\")) {\n      return servirHtmlLST(e.parameter.lst || \"ativo\");\n    }\n\n    // 2. Se for requisição para sincronizar leads no Kanban / CRM do Studio\n    var action = (e && e.parameter && e.parameter.action ? e.parameter.action : \"\").trim();\n    if (action === \"obter_leads\") {\n      return obterLeadsDoCRM(e);\n    }\n\n    // 3. Se for acesso direto sem parâmetros no navegador:\n    // Tenta servir o qualificador ativo publicado ou exibe dashboard de status\n    var htmlServido = servirHtmlLST(\"ativo\");\n    if (htmlServido) return htmlServido;\n\n    return responderJSON({\n      success: true,\n      status: \"ativo\",\n      message: \"⚡ Webhook FNW LST Master v5.7.0 ativo e pronto para receber leads!\"\n    }, e);\n\n  } catch (err) {\n    return responderJSON({ success: false, error: err.message }, e);\n  }\n}\n\nfunction obterLeadsDoCRM(e) {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var requestedAba = (e && e.parameter && (e.parameter.aba || e.parameter.sheet) ? (e.parameter.aba || e.parameter.sheet) : \"\").trim();\n  var sheet = obterOuEncontrarAbaLeads(ss, requestedAba);\n  if (!sheet) {\n    return responderJSON({ success: true, total: 0, leads: [], sheetName: \"\" }, e);\n  }\n\n  var data = sheet.getDataRange().getValues();\n  if (!data || data.length === 0) {\n    return responderJSON({ success: true, total: 0, leads: [], sheetName: sheet.getName() }, e);\n  }\n\n  var row0 = data[0] || [];\n  var isRow1Data = false;\n  for (var c = 0; c < row0.length; c++) {\n    var cellVal = String(row0[c] || \"\").trim();\n    if (cellVal.indexOf(\"@\") >= 0 && cellVal.indexOf(\".\") >= 0) { isRow1Data = true; break; }\n    var digits = cellVal.replace(/\\D/g, \"\");\n    if (digits.length >= 9 && digits.length <= 13) { isRow1Data = true; break; }\n    if (row0[c] instanceof Date) { isRow1Data = true; break; }\n  }\n\n  if (data.length === 1 && !isRow1Data) {\n    return responderJSON({ success: true, total: 0, leads: [], sheetName: sheet.getName() }, e);\n  }\n\n  var colData = -1, colNome = -1, colWhats = -1, colEmail = -1, colEmpresa = -1;\n  var colScore = -1, colStatus = -1, colMotivo = -1, colLocal = -1, colSeg = -1;\n  var colFat = -1, colCrm = -1;\n  var startRow = 1;\n\n  if (isRow1Data) {\n    startRow = 0;\n    for (var ci = 0; ci < row0.length; ci++) {\n      var str = String(row0[ci] || \"\").trim();\n      var numDigits = str.replace(/\\D/g, \"\");\n      if (colEmail < 0 && str.indexOf(\"@\") >= 0) colEmail = ci;\n      else if (colWhats < 0 && numDigits.length >= 8 && numDigits.length <= 13) colWhats = ci;\n      else if (colData < 0 && (row0[ci] instanceof Date || /^\\d{2}\\/\\d{2}\\/\\d{4}/.test(str))) colData = ci;\n      else if (colScore < 0 && !isNaN(Number(str)) && Number(str) >= 0 && Number(str) <= 100 && str.length <= 3) colScore = ci;\n      else if (colNome < 0 && str.length >= 3 && isNaN(Number(str))) colNome = ci;\n    }\n  } else {\n    var headers = row0.map(function(h) { return (h || \"\").toString().toLowerCase().trim(); });\n    var findCol = function(keywords) {\n      for (var i = 0; i < headers.length; i++) {\n        for (var k = 0; k < keywords.length; k++) {\n          if (headers[i].indexOf(keywords[k]) >= 0) return i;\n        }\n      }\n      return -1;\n    };\n\n    colData = findCol([\"data\", \"timestamp\", \"hora\", \"date\", \"horário\"]);\n    colNome = findCol([\"nome\", \"name\", \"contato\", \"cliente\", \"lead\", \"pessoa\"]);\n    colWhats = findCol([\"whats\", \"tel\", \"cel\", \"phone\", \"fone\", \"telefone\", \"whatsapp\", \"celular\"]);\n    colEmail = findCol([\"email\", \"e-mail\", \"mail\", \"correio\"]);\n    colEmpresa = findCol([\"empresa\", \"company\", \"clínica\", \"clinica\", \"negócio\", \"negocio\", \"consultório\", \"consultorio\", \"imobiliária\", \"imobiliaria\"]);\n    colScore = findCol([\"score\", \"pontos\", \"nota\", \"pontuacao\", \"pontuação\"]);\n    colStatus = findCol([\"status_qualificacao\", \"qualificacao\", \"qualifica\", \"status\", \"resultado\", \"classificação\", \"classificacao\"]);\n    colMotivo = findCol([\"knockout\", \"motivo\", \"desqual\", \"descarte\", \"rejeição\"]);\n    colLocal = findCol([\"local\", \"cidade\", \"uf\", \"estado\", \"regiao\", \"região\"]);\n    colSeg = findCol([\"segmento\", \"nicho\", \"setor\", \"ramo\", \"área\", \"area\"]);\n    colFat = findCol([\"faturamento\", \"receita\", \"fatur\", \"porte\", \"faixa\"]);\n    colCrm = findCol([\"status_crm\", \"crm\", \"etapa\", \"fase\", \"funil\"]);\n  }\n\n  var leads = [];\n  for (var rowIdx = startRow; rowIdx < data.length; rowIdx++) {\n    var r = data[rowIdx];\n    if (!r || r.every(function(cell) { return cell === \"\" || cell === null || cell === undefined; })) continue;\n\n    var rawWhats = colWhats >= 0 ? String(r[colWhats] || \"\") : \"\";\n    var cleanWhats = rawWhats.replace(/\\D/g, \"\");\n    var rawScore = colScore >= 0 ? parseInt(r[colScore], 10) : 0;\n    var scoreVal = !isNaN(rawScore) ? rawScore : 0;\n    var rawStatus = colStatus >= 0 ? String(r[colStatus] || \"\") : (scoreVal >= 60 ? \"QUALIFICADO\" : \"DESQUALIFICADO\");\n\n    leads.push({\n      id: \"lead_\" + (rowIdx + 1) + \"_\" + (cleanWhats ? cleanWhats.slice(-6) : (rowIdx + 1)),\n      rowIndex: rowIdx + 1,\n      dataHora: colData >= 0 && r[colData] ? String(r[colData]) : \"\",\n      nome: colNome >= 0 && r[colNome] ? String(r[colNome]) : (\"Lead #\" + (rowIdx + 1)),\n      whatsapp: rawWhats,\n      email: colEmail >= 0 ? String(r[colEmail] || \"\") : \"\",\n      empresa: colEmpresa >= 0 ? String(r[colEmpresa] || \"\") : \"\",\n      score: scoreVal,\n      statusQualificacao: rawStatus,\n      knockoutMotivo: colMotivo >= 0 ? String(r[colMotivo] || \"\") : \"\",\n      localizacao: colLocal >= 0 ? String(r[colLocal] || \"\") : \"\",\n      segmento: colSeg >= 0 ? String(r[colSeg] || \"\") : \"\",\n      faturamento: colFat >= 0 ? String(r[colFat] || \"\") : \"\",\n      statusCrm: colCrm >= 0 && r[colCrm] ? String(r[colCrm]).toLowerCase() : \"novo\"\n    });\n  }\n\n  return responderJSON({\n    success: true,\n    status: \"ativo\",\n    total: leads.length,\n    sheetName: sheet.getName(),\n    leads: leads,\n    message: \"⚡ Webhook FNW LST Master v5.7.0 ativo! \" + leads.length + \" leads lidos na aba '\" + sheet.getName() + \"'.\"\n  }, e);\n}\n\nfunction obterOuEncontrarAbaLeads(ss, requestedName) {\n  if (!ss) return null;\n  \n  // 1. Se foi solicitada uma aba específica por parâmetro:\n  if (requestedName) {\n    var requested = ss.getSheetByName(requestedName);\n    if (requested) return requested;\n  }\n\n  // 2. Abas prioritárias canônicas de leads\n  var canonical = ss.getSheetByName(\"Leads_LST\") || ss.getSheetByName(\"Leads\");\n  if (canonical) return canonical;\n\n  var sheets = ss.getSheets();\n  if (!sheets || sheets.length === 0) return null;\n  if (sheets.length === 1) return sheets[0];\n\n  // Abas de sistema que NUNCA contêm leads\n  var systemTabs = [\"_lst_storage_\", \"acessos\", \"config\", \"configuracoes\", \"usuarios\", \"users\", \"logs\"];\n\n  // 3. Busca abas cujo nome contenha \"lead\", \"resposta\" ou \"form\"\n  for (var i = 0; i < sheets.length; i++) {\n    var nameLower = sheets[i].getName().toLowerCase().trim();\n    if (systemTabs.indexOf(nameLower) >= 0) continue;\n    if (nameLower.indexOf(\"lead\") >= 0 || nameLower.indexOf(\"resposta\") >= 0 || nameLower.indexOf(\"form\") >= 0) {\n      return sheets[i];\n    }\n  }\n\n  // 4. Candidatas com dados (> 1 linha) excluindo abas de sistema\n  var candidatasComDados = [];\n  for (var j = 0; j < sheets.length; j++) {\n    var sh = sheets[j];\n    var sName = sh.getName().toLowerCase().trim();\n    if (systemTabs.indexOf(sName) >= 0) continue;\n    if (sh.getLastRow() > 1) {\n      candidatasComDados.push(sh);\n    }\n  }\n\n  if (candidatasComDados.length === 1) return candidatasComDados[0];\n\n  if (candidatasComDados.length > 1) {\n    candidatasComDados.sort(function(a, b) { return b.getLastRow() - a.getLastRow(); });\n    return candidatasComDados[0];\n  }\n\n  // 5. Retorna a primeira aba que não seja de sistema\n  for (var k = 0; k < sheets.length; k++) {\n    var kName = sheets[k].getName().toLowerCase().trim();\n    if (systemTabs.indexOf(kName) < 0) {\n      return sheets[k];\n    }\n  }\n\n  return sheets[0];\n}\n\nfunction encontrarAbaDeLeads(ss, requestedName) {\n  return obterOuEncontrarAbaLeads(ss, requestedName);\n}\n\nfunction extrairMapaDeDados(data) {\n  var map = {};\n  map[\"Data/Hora\"] = Utilities.formatDate(new Date(), \"GMT-3\", \"dd/MM/yyyy HH:mm:ss\");\n  \n  if (data.nome) map[\"Nome do Lead\"] = data.nome;\n  if (data.whatsapp) map[\"WhatsApp\"] = data.whatsapp;\n  if (data.email) map[\"E-mail\"] = data.email;\n  if (data.localizacao) map[\"Localização (IBGE)\"] = data.localizacao;\n  if (data.empresa) map[\"Empresa\"] = data.empresa;\n  if (data.segmento || data.tipo_negocio) map[\"Segmento\"] = data.segmento || data.tipo_negocio;\n  if (data.faturamento) map[\"Faturamento\"] = data.faturamento;\n  if (data.instagram) map[\"Instagram\"] = data.instagram;\n  if (data.site) map[\"Site\"] = data.site;\n  \n  if (data.campos_customizados && Array.isArray(data.campos_customizados)) {\n    data.campos_customizados.forEach(function(cf) {\n      if (cf.label && cf.valor) {\n        map[cf.label] = cf.valor;\n      }\n    });\n  }\n  \n  map[\"Score (0-100)\"] = data.score !== undefined ? data.score : 0;\n  map[\"Status\"] = data.status_qualificacao || \"\";\n  if (data.knockout_motivo) map[\"Motivo Knockout\"] = data.knockout_motivo;\n  \n  var utms = data.utms || {};\n  if (utms.utm_source || data.utm_source) map[\"UTM Source\"] = utms.utm_source || data.utm_source;\n  if (utms.utm_campaign || data.utm_campaign) map[\"UTM Campaign\"] = utms.utm_campaign || data.utm_campaign;\n  if (utms.utm_medium || data.utm_medium) map[\"UTM Medium\"] = utms.utm_medium || data.utm_medium;\n  \n  // Extrai todas as perguntas respondidas para colunas dedicadas\n  var respostas = data.respostas || [];\n  var resumoGeral = [];\n  respostas.forEach(function(r, i) {\n    var pilarTxt = r.pilar ? \"[\" + r.pilar + \"] \" : \"\";\n    var perguntaTxt = r.pergunta || r.question || (\"Pergunta \" + (i + 1));\n    var respostaTxt = (r.txt || r.text || r.resposta || \"\") + \" (\" + (r.score !== undefined ? r.score : 0) + \" pts)\";\n    var pHeader = \"P\" + (i + 1) + \": \" + pilarTxt + perguntaTxt;\n    map[pHeader] = respostaTxt;\n    resumoGeral.push(\"P\" + (i + 1) + \". \" + pilarTxt + perguntaTxt + \"\\n➜ Resposta: \" + respostaTxt);\n  });\n  \n  map[\"Resumo Geral\"] = resumoGeral.join(\"\\n\\n\");\n  map[\"Status_CRM\"] = (data.status_crm || \"novo\").toLowerCase();\n  return map;\n}\n\nfunction criarCabecalhosDinamicos(sheet, leadMap) {\n  var headers = Object.keys(leadMap);\n  sheet.appendRow(headers);\n  var headerRange = sheet.getRange(1, 1, 1, headers.length);\n  headerRange.setBackground(\"#0f172a\")\n             .setFontColor(\"#ffffff\")\n             .setFontWeight(\"bold\")\n             .setFontSize(10)\n             .setHorizontalAlignment(\"center\")\n             .setWrap(true);\n  sheet.setFrozenRows(1);\n  sheet.setRowHeight(1, 45);\n}\n\nfunction garantirColunasExistentes(sheet, leadMap) {\n  var lastCol = sheet.getLastColumn();\n  if (lastCol === 0) return;\n  var existingHeaders = sheet.getRange(1, 1, 1, lastCol).getValues()[0];\n  var existingMap = {};\n  existingHeaders.forEach(function(h) { existingMap[(h || \"\").toString().toLowerCase().trim()] = true; });\n  \n  var novasColunas = [];\n  for (var k in leadMap) {\n    if (k === \"Resumo Geral\") continue;\n    if (!existingMap[k.toLowerCase().trim()]) {\n      novasColunas.push(k);\n    }\n  }\n  \n  if (novasColunas.length > 0) {\n    novasColunas.forEach(function(nc) {\n      sheet.insertColumnBefore(lastCol);\n      sheet.getRange(1, lastCol).setValue(nc)\n           .setBackground(\"#0f172a\")\n           .setFontColor(\"#ffffff\")\n           .setFontWeight(\"bold\")\n           .setFontSize(10)\n           .setHorizontalAlignment(\"center\")\n           .setWrap(true);\n      lastCol++;\n    });\n  }\n}\n\n// ============================================================================\n// HOSPEDAGEM & PUBLICAÇÃO DE QUALIFICADORES LST (HTML DIRETO NA NUVEM)\n// ============================================================================\n\nfunction salvarEPublicarLST(params, e) {\n  try {\n    var htmlContent = (params.htmlContent || params.html || \"\").trim();\n    if (!htmlContent) {\n      return responderJSON({ success: false, message: \"Conteúdo HTML não informado para publicação.\" }, e);\n    }\n\n    var lstId = (params.lstId || params.slug || \"ativo\").toLowerCase().replace(/[^a-z0-9_-]/g, \"\");\n    var fileName = \"lst_publicado_\" + lstId + \".html\";\n\n    var file = null;\n    try {\n      var files = DriveApp.getFilesByName(fileName);\n      var updated = 0;\n      while (files.hasNext()) {\n        file = files.next();\n        file.setContent(htmlContent);\n        file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);\n        updated++;\n      }\n      if (updated === 0) {\n        file = DriveApp.createFile(fileName, htmlContent, MimeType.HTML);\n        file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);\n      }\n    } catch(driveErr) {}\n\n    // Sempre salva redundante na aba oculta _LST_STORAGE_ da planilha\n    salvarHtmlNaAba(lstId, htmlContent);\n\n    var webAppUrl = ScriptApp.getService().getUrl() || \"\";\n    var liveUrl = webAppUrl ? (webAppUrl + (webAppUrl.indexOf(\"?\") >= 0 ? \"&\" : \"?\") + \"lst=\" + encodeURIComponent(lstId)) : (file ? file.getUrl() : \"\");\n\n    return responderJSON({\n      success: true,\n      url: liveUrl,\n      lstId: lstId,\n      message: \"Qualificador LST publicado com sucesso no Google Apps Script!\"\n    }, e);\n  } catch (err) {\n    return responderJSON({ success: false, message: \"Erro ao publicar LST: \" + err.toString() }, e);\n  }\n}\n\nfunction salvarHtmlNaAba(lstId, htmlContent) {\n  try {\n    var ss = SpreadsheetApp.getActiveSpreadsheet();\n    var sheet = ss.getSheetByName(\"_LST_STORAGE_\");\n    if (!sheet) {\n      sheet = ss.insertSheet(\"_LST_STORAGE_\");\n      sheet.appendRow([\"ID\", \"HTML_BASE64\", \"Atualizado_Em\"]);\n      try { sheet.hideSheet(); } catch(he) {}\n    }\n    var base64 = Utilities.base64Encode(Utilities.newBlob(htmlContent).getBytes());\n    sheet.appendRow([lstId, base64, Utilities.formatDate(new Date(), \"GMT-3\", \"dd/MM/yyyy HH:mm:ss\")]);\n    var webAppUrl = ScriptApp.getService().getUrl() || \"\";\n    var liveUrl = webAppUrl ? (webAppUrl + (webAppUrl.indexOf(\"?\") >= 0 ? \"&\" : \"?\") + \"lst=\" + encodeURIComponent(lstId)) : \"\";\n    return {\n      success: true,\n      url: liveUrl,\n      lstId: lstId,\n      message: \"Qualificador salvo com sucesso na planilha!\"\n    };\n  } catch(e) {\n    return { success: false, message: \"Erro no armazenamento: \" + e.toString() };\n  }\n}\n\nfunction servirHtmlLST(lstId) {\n  try {\n    var cleanId = (lstId || \"ativo\").toLowerCase().replace(/[^a-z0-9_-]/g, \"\");\n    var fileName = \"lst_publicado_\" + cleanId + \".html\";\n\n    // 1. Prioridade: busca na aba de armazenamento oculta _LST_STORAGE_ (mais recente primeiro)\n    var ss = SpreadsheetApp.getActiveSpreadsheet();\n    var sheet = ss.getSheetByName(\"_LST_STORAGE_\");\n    if (sheet) {\n      var data = sheet.getDataRange().getValues();\n      for (var i = data.length - 1; i >= 1; i--) {\n        if ((data[i][0] === cleanId || cleanId === \"ativo\" || !cleanId) && data[i][1]) {\n          var bytes = Utilities.base64Decode(data[i][1]);\n          var content = Utilities.newBlob(bytes).getDataAsString();\n          return HtmlService.createHtmlOutput(content)\n            .setTitle(\"Qualificador LST\")\n            .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)\n            .addMetaTag(\"viewport\", \"width=device-width, initial-scale=1.0\");\n        }\n      }\n    }\n\n    // 2. Fallback no Google Drive\n    try {\n      var files = DriveApp.getFilesByName(fileName);\n      if (files.hasNext()) {\n        var content = files.next().getBlob().getDataAsString();\n        return HtmlService.createHtmlOutput(content)\n          .setTitle(\"Qualificador LST\")\n          .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)\n          .addMetaTag(\"viewport\", \"width=device-width, initial-scale=1.0\");\n      }\n    } catch(driveErr) {}\n  } catch(e) {}\n\n  return HtmlService.createHtmlOutput(\n    \"<div style='font-family:system-ui,-apple-system,sans-serif;padding:50px 20px;text-align:center;background:#090d16;color:#f1f5f9;min-height:100vh;box-sizing:border-box;'>\" +\n    \"<div style='max-width:520px;margin:30px auto;background:#111827;padding:36px;border-radius:20px;border:1px solid #1f2937;box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);'>\" +\n    \"<div style='font-size:36px;margin-bottom:12px;'>⚡</div>\" +\n    \"<h2 style='color:#38bdf8;margin:0 0 8px 0;font-size:22px;font-weight:800;'>FNW LST Webhook Master v5.7.1</h2>\" +\n    \"<p style='color:#94a3b8;font-size:14px;line-height:1.6;margin-bottom:20px;'>O Webhook e CRM estão <strong style='color:#34d399;'>ONLINE e 100% ativos</strong> nesta planilha!</p>\" +\n    \"<div style='background:#1f2937;padding:14px;border-radius:12px;border:1px solid #374151;text-align:left;font-size:12px;color:#cbd5e1;line-height:1.5;'>\" +\n    \"<div>✓ <strong>Receptor de Leads:</strong> Ativo</div>\" +\n    \"<div>✓ <strong>Sincronização de CRM:</strong> Ativa</div>\" +\n    \"<div>✓ <strong>Hospedagem Web:</strong> Ativa</div>\" +\n    \"</div>\" +\n    \"<p style='color:#64748b;font-size:11px;margin-top:20px;'>Para ver um qualificador aqui, publique através do Studio ou adicione <code>?lst=sua_marca</code> na URL.</p>\" +\n    \"</div></div>\"\n  ).setTitle(\"FNW LST Master Webhook\");\n}\n\nfunction responderJSON(objeto, e) {\n  var callback = (e && e.parameter && (e.parameter.callback || e.parameter.prefix));\n  if (callback) {\n    return ContentService.createTextOutput(callback + \"(\" + JSON.stringify(objeto) + \")\")\n      .setMimeType(ContentService.MimeType.JAVASCRIPT);\n  }\n  return ContentService.createTextOutput(JSON.stringify(objeto))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n";
+const GOOGLE_APPS_SCRIPT_TEMPLATE = "/**\n * ============================================================================\n * FNW LST Studio v5.7.3 — Script Master Unificado (CRM de Leads + Publicador LST)\n * ============================================================================\n * SCRIPT DEFINITIVO PARA A SUA PLANILHA GOOGLE DE LEADS & CRM:\n * \n * 1. VIA DE GRAVAÇÃO (doPost):\n *    - Salva os leads do quiz em tempo real na aba \"Leads_LST\" ou \"Leads\".\n *    - Cria cabeçalhos dinâmicos com fundo escuro (#0f172a) e texto em negrito.\n *    - Cria automaticamente uma coluna para CADA PERGUNTA respondida (P1, P2...).\n *    - Salva Score, Status (com cores verde/vermelho), Status_CRM, UTMs e Resumo.\n *    - Suporta publicação de qualificadores direto pelo LST Studio (action: \"publicar_lst\").\n * \n * 2. VIA DE LEITURA & HOSPEDAGEM (doGet):\n *    - Retorna a lista completa de leads para o Painel de CRM & Kanban do Studio.\n *    - Hospeda e exibe a página interativa do qualificador online na nuvem do Google\n *      quando acessado pelo link com ?lst=sua_marca ou link direto.\n * ============================================================================\n */\n\nfunction doPost(e) {\n  try {\n    var raw = (e && e.postData && e.postData.contents) ? e.postData.contents : \"{}\";\n    var data = {};\n    try {\n      data = typeof raw === \"string\" ? JSON.parse(raw) : raw;\n    } catch(err) {\n      data = {};\n    }\n\n    // Mescla parâmetros da URL e campos de formulário (e.parameter) se existirem\n    if (e && e.parameter) {\n      for (var k in e.parameter) {\n        if (!data[k]) data[k] = e.parameter[k];\n      }\n    }\n\n    // Suporte a envio de dados via formulário invisível (campo postData anti-CORS)\n    if (data.postData && typeof data.postData === \"string\") {\n      try {\n        var parsedPost = JSON.parse(data.postData);\n        data = Object.assign(data, parsedPost);\n      } catch(pe) {}\n    }\n\n    var action = (data.action || (e && e.parameter && e.parameter.action) || \"\").trim();\n\n    // ROTA 1: PUBLICAR QUALIFICADOR LST ONLINE\n    if (action === \"publicar_lst\") {\n      return salvarEPublicarLST(data, e);\n    }\n\n    // ROTA 2: GRAVAÇÃO DE LEADS NO CRM (PADRÃO)\n    var ss = SpreadsheetApp.getActiveSpreadsheet();\n    var requestedAba = (data.aba || data.sheet || (e && e.parameter && (e.parameter.aba || e.parameter.sheet)) || \"\").trim();\n    var sheet = obterOuEncontrarAbaLeads(ss, requestedAba) || ss.getActiveSheet();\n    \n    // 1. Extrair mapa de dados dinâmico do lead (com perguntas P1, P2, etc.)\n    var leadMap = extrairMapaDeDados(data);\n    \n    // 2. Se a planilha estiver vazia, cria os cabeçalhos com base no lead\n    if (sheet.getLastRow() === 0) {\n      criarCabecalhosDinamicos(sheet, leadMap);\n    } else {\n      garantirColunasExistentes(sheet, leadMap);\n    }\n    \n    // 3. Monta a linha baseada na ordem real dos cabeçalhos da Linha 1\n    var headerRow = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];\n    var novaLinha = headerRow.map(function(h) {\n      var val = leadMap[h];\n      if (val !== undefined && val !== null) return val;\n      var normH = (h || \"\").toString().toLowerCase().trim();\n      for (var k in leadMap) {\n        if (normH === k.toLowerCase().trim()) return leadMap[k];\n      }\n      return \"\";\n    });\n    \n    sheet.appendRow(novaLinha);\n    var lastRow = sheet.getLastRow();\n    \n    // 4. Formata visualmente a linha (Score e Status com cores de destaque)\n    for (var c = 0; c < headerRow.length; c++) {\n      var hTitle = (headerRow[c] || \"\").toString().toLowerCase();\n      if (hTitle.indexOf(\"status\") >= 0 && hTitle.indexOf(\"crm\") < 0) {\n        var statusCell = sheet.getRange(lastRow, c + 1);\n        if (data.status_qualificacao === \"QUALIFICADO\") {\n          statusCell.setBackground(\"#dcfce7\").setFontColor(\"#15803d\").setFontWeight(\"bold\");\n        } else if ((data.status_qualificacao || \"\").indexOf(\"KNOCKOUT\") >= 0 || (data.status_qualificacao || \"\").indexOf(\"DESQUALIFICADO\") >= 0) {\n          statusCell.setBackground(\"#fee2e2\").setFontColor(\"#b91c1c\").setFontWeight(\"bold\");\n        } else {\n          statusCell.setBackground(\"#f1f5f9\").setFontColor(\"#475569\").setFontWeight(\"bold\");\n        }\n      } else if (hTitle.indexOf(\"score\") >= 0) {\n        sheet.getRange(lastRow, c + 1).setFontWeight(\"bold\").setHorizontalAlignment(\"center\");\n      }\n    }\n    \n    return responderJSON({\n      success: true,\n      row: lastRow,\n      message: \"Lead registrado com sucesso na aba '\" + sheet.getName() + \"'!\"\n    }, e);\n\n  } catch (err) {\n    return responderJSON({ success: false, error: err.message }, e);\n  }\n}\n\nfunction doGet(e) {\n  try {\n    // 1. Se for acesso para visualizar o qualificador publicado na Web\n    if (e && e.parameter && (e.parameter.lst || e.parameter.view === \"lst\")) {\n      return servirHtmlLST(e.parameter.lst || \"ativo\");\n    }\n\n    // 2. Se for requisição para sincronizar leads no Kanban / CRM do Studio\n    var action = (e && e.parameter && e.parameter.action ? e.parameter.action : \"\").trim();\n    if (action === \"obter_leads\") {\n      return obterLeadsDoCRM(e);\n    }\n\n    // 3. Se for acesso direto sem parâmetros no navegador:\n    // Tenta servir o qualificador ativo publicado ou exibe dashboard de status\n    var htmlServido = servirHtmlLST(\"ativo\");\n    if (htmlServido) return htmlServido;\n\n    return responderJSON({\n      success: true,\n      status: \"ativo\",\n      message: \"⚡ Webhook FNW LST Master v5.7.3 ativo e pronto para receber leads!\"\n    }, e);\n\n  } catch (err) {\n    return responderJSON({ success: false, error: err.message }, e);\n  }\n}\n\nfunction obterLeadsDoCRM(e) {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var requestedAba = (e && e.parameter && (e.parameter.aba || e.parameter.sheet) ? (e.parameter.aba || e.parameter.sheet) : \"\").trim();\n  var sheet = obterOuEncontrarAbaLeads(ss, requestedAba);\n  if (!sheet) {\n    return responderJSON({ success: true, total: 0, leads: [], sheetName: \"\" }, e);\n  }\n\n  var data = sheet.getDataRange().getValues();\n  if (!data || data.length === 0) {\n    return responderJSON({ success: true, total: 0, leads: [], sheetName: sheet.getName() }, e);\n  }\n\n  var row0 = data[0] || [];\n  var isRow1Data = false;\n  for (var c = 0; c < row0.length; c++) {\n    var cellVal = String(row0[c] || \"\").trim();\n    if (cellVal.indexOf(\"@\") >= 0 && cellVal.indexOf(\".\") >= 0) { isRow1Data = true; break; }\n    var digits = cellVal.replace(/\\D/g, \"\");\n    if (digits.length >= 9 && digits.length <= 13) { isRow1Data = true; break; }\n    if (row0[c] instanceof Date) { isRow1Data = true; break; }\n  }\n\n  if (data.length === 1 && !isRow1Data) {\n    return responderJSON({ success: true, total: 0, leads: [], sheetName: sheet.getName() }, e);\n  }\n\n  var colData = -1, colNome = -1, colWhats = -1, colEmail = -1, colEmpresa = -1;\n  var colScore = -1, colStatus = -1, colMotivo = -1, colLocal = -1, colSeg = -1;\n  var colFat = -1, colCrm = -1;\n  var startRow = 1;\n\n  if (isRow1Data) {\n    startRow = 0;\n    for (var ci = 0; ci < row0.length; ci++) {\n      var str = String(row0[ci] || \"\").trim();\n      var numDigits = str.replace(/\\D/g, \"\");\n      if (colEmail < 0 && str.indexOf(\"@\") >= 0) colEmail = ci;\n      else if (colWhats < 0 && numDigits.length >= 8 && numDigits.length <= 13) colWhats = ci;\n      else if (colData < 0 && (row0[ci] instanceof Date || /^\\d{2}\\/\\d{2}\\/\\d{4}/.test(str))) colData = ci;\n      else if (colScore < 0 && !isNaN(Number(str)) && Number(str) >= 0 && Number(str) <= 100 && str.length <= 3) colScore = ci;\n      else if (colNome < 0 && str.length >= 3 && isNaN(Number(str))) colNome = ci;\n    }\n  } else {\n    var headers = row0.map(function(h) { return (h || \"\").toString().toLowerCase().trim(); });\n    var findCol = function(keywords) {\n      for (var i = 0; i < headers.length; i++) {\n        for (var k = 0; k < keywords.length; k++) {\n          if (headers[i].indexOf(keywords[k]) >= 0) return i;\n        }\n      }\n      return -1;\n    };\n\n    colData = findCol([\"data\", \"timestamp\", \"hora\", \"date\", \"horário\"]);\n    colNome = findCol([\"nome\", \"name\", \"contato\", \"cliente\", \"lead\", \"pessoa\"]);\n    colWhats = findCol([\"whats\", \"tel\", \"cel\", \"phone\", \"fone\", \"telefone\", \"whatsapp\", \"celular\"]);\n    colEmail = findCol([\"email\", \"e-mail\", \"mail\", \"correio\"]);\n    colEmpresa = findCol([\"empresa\", \"company\", \"clínica\", \"clinica\", \"negócio\", \"negocio\", \"consultório\", \"consultorio\", \"imobiliária\", \"imobiliaria\"]);\n    colScore = findCol([\"score\", \"pontos\", \"nota\", \"pontuacao\", \"pontuação\"]);\n    colStatus = findCol([\"status_qualificacao\", \"qualificacao\", \"qualifica\", \"status\", \"resultado\", \"classificação\", \"classificacao\"]);\n    colMotivo = findCol([\"knockout\", \"motivo\", \"desqual\", \"descarte\", \"rejeição\"]);\n    colLocal = findCol([\"local\", \"cidade\", \"uf\", \"estado\", \"regiao\", \"região\"]);\n    colSeg = findCol([\"segmento\", \"nicho\", \"setor\", \"ramo\", \"área\", \"area\"]);\n    colFat = findCol([\"faturamento\", \"receita\", \"fatur\", \"porte\", \"faixa\"]);\n    colCrm = findCol([\"status_crm\", \"crm\", \"etapa\", \"fase\", \"funil\"]);\n  }\n\n  var leads = [];\n  for (var rowIdx = startRow; rowIdx < data.length; rowIdx++) {\n    var r = data[rowIdx];\n    if (!r || r.every(function(cell) { return cell === \"\" || cell === null || cell === undefined; })) continue;\n\n    var rawWhats = colWhats >= 0 ? String(r[colWhats] || \"\") : \"\";\n    var cleanWhats = rawWhats.replace(/\\D/g, \"\");\n    var rawScore = colScore >= 0 ? parseInt(r[colScore], 10) : 0;\n    var scoreVal = !isNaN(rawScore) ? rawScore : 0;\n    var rawStatus = colStatus >= 0 ? String(r[colStatus] || \"\") : (scoreVal >= 60 ? \"QUALIFICADO\" : \"DESQUALIFICADO\");\n\n    leads.push({\n      id: \"lead_\" + (rowIdx + 1) + \"_\" + (cleanWhats ? cleanWhats.slice(-6) : (rowIdx + 1)),\n      rowIndex: rowIdx + 1,\n      dataHora: colData >= 0 && r[colData] ? String(r[colData]) : \"\",\n      nome: colNome >= 0 && r[colNome] ? String(r[colNome]) : (\"Lead #\" + (rowIdx + 1)),\n      whatsapp: rawWhats,\n      email: colEmail >= 0 ? String(r[colEmail] || \"\") : \"\",\n      empresa: colEmpresa >= 0 ? String(r[colEmpresa] || \"\") : \"\",\n      score: scoreVal,\n      statusQualificacao: rawStatus,\n      knockoutMotivo: colMotivo >= 0 ? String(r[colMotivo] || \"\") : \"\",\n      localizacao: colLocal >= 0 ? String(r[colLocal] || \"\") : \"\",\n      segmento: colSeg >= 0 ? String(r[colSeg] || \"\") : \"\",\n      faturamento: colFat >= 0 ? String(r[colFat] || \"\") : \"\",\n      statusCrm: colCrm >= 0 && r[colCrm] ? String(r[colCrm]).toLowerCase() : \"novo\"\n    });\n  }\n\n  return responderJSON({\n    success: true,\n    status: \"ativo\",\n    total: leads.length,\n    sheetName: sheet.getName(),\n    leads: leads,\n    message: \"⚡ Webhook FNW LST Master v5.7.3 ativo! \" + leads.length + \" leads lidos na aba '\" + sheet.getName() + \"'.\"\n  }, e);\n}\n\nfunction obterOuEncontrarAbaLeads(ss, requestedName) {\n  if (!ss) return null;\n  \n  // 1. Se foi solicitada uma aba específica por parâmetro:\n  if (requestedName) {\n    var requested = ss.getSheetByName(requestedName);\n    if (requested) return requested;\n  }\n\n  // 2. Abas prioritárias canônicas de leads\n  var canonical = ss.getSheetByName(\"Leads_LST\") || ss.getSheetByName(\"Leads\");\n  if (canonical) return canonical;\n\n  var sheets = ss.getSheets();\n  if (!sheets || sheets.length === 0) return null;\n  if (sheets.length === 1) return sheets[0];\n\n  // Abas de sistema que NUNCA contêm leads\n  var systemTabs = [\"_lst_storage_\", \"acessos\", \"config\", \"configuracoes\", \"usuarios\", \"users\", \"logs\"];\n\n  // 3. Busca abas cujo nome contenha \"lead\", \"resposta\" ou \"form\"\n  for (var i = 0; i < sheets.length; i++) {\n    var nameLower = sheets[i].getName().toLowerCase().trim();\n    if (systemTabs.indexOf(nameLower) >= 0) continue;\n    if (nameLower.indexOf(\"lead\") >= 0 || nameLower.indexOf(\"resposta\") >= 0 || nameLower.indexOf(\"form\") >= 0) {\n      return sheets[i];\n    }\n  }\n\n  // 4. Candidatas com dados (> 1 linha) excluindo abas de sistema\n  var candidatasComDados = [];\n  for (var j = 0; j < sheets.length; j++) {\n    var sh = sheets[j];\n    var sName = sh.getName().toLowerCase().trim();\n    if (systemTabs.indexOf(sName) >= 0) continue;\n    if (sh.getLastRow() > 1) {\n      candidatasComDados.push(sh);\n    }\n  }\n\n  if (candidatasComDados.length === 1) return candidatasComDados[0];\n\n  if (candidatasComDados.length > 1) {\n    candidatasComDados.sort(function(a, b) { return b.getLastRow() - a.getLastRow(); });\n    return candidatasComDados[0];\n  }\n\n  // 5. Retorna a primeira aba que não seja de sistema\n  for (var k = 0; k < sheets.length; k++) {\n    var kName = sheets[k].getName().toLowerCase().trim();\n    if (systemTabs.indexOf(kName) < 0) {\n      return sheets[k];\n    }\n  }\n\n  return sheets[0];\n}\n\nfunction encontrarAbaDeLeads(ss, requestedName) {\n  return obterOuEncontrarAbaLeads(ss, requestedName);\n}\n\nfunction extrairMapaDeDados(data) {\n  var map = {};\n  map[\"Data/Hora\"] = Utilities.formatDate(new Date(), \"GMT-3\", \"dd/MM/yyyy HH:mm:ss\");\n  \n  if (data.nome) map[\"Nome do Lead\"] = data.nome;\n  if (data.whatsapp) map[\"WhatsApp\"] = data.whatsapp;\n  if (data.email) map[\"E-mail\"] = data.email;\n  if (data.localizacao) map[\"Localização (IBGE)\"] = data.localizacao;\n  if (data.empresa) map[\"Empresa\"] = data.empresa;\n  if (data.segmento || data.tipo_negocio) map[\"Segmento\"] = data.segmento || data.tipo_negocio;\n  if (data.faturamento) map[\"Faturamento\"] = data.faturamento;\n  if (data.instagram) map[\"Instagram\"] = data.instagram;\n  if (data.site) map[\"Site\"] = data.site;\n  \n  if (data.campos_customizados && Array.isArray(data.campos_customizados)) {\n    data.campos_customizados.forEach(function(cf) {\n      if (cf.label && cf.valor) {\n        map[cf.label] = cf.valor;\n      }\n    });\n  }\n  \n  map[\"Score (0-100)\"] = data.score !== undefined ? data.score : 0;\n  map[\"Status\"] = data.status_qualificacao || \"\";\n  if (data.knockout_motivo) map[\"Motivo Knockout\"] = data.knockout_motivo;\n  \n  var utms = data.utms || {};\n  if (utms.utm_source || data.utm_source) map[\"UTM Source\"] = utms.utm_source || data.utm_source;\n  if (utms.utm_campaign || data.utm_campaign) map[\"UTM Campaign\"] = utms.utm_campaign || data.utm_campaign;\n  if (utms.utm_medium || data.utm_medium) map[\"UTM Medium\"] = utms.utm_medium || data.utm_medium;\n  \n  // Extrai todas as perguntas respondidas para colunas dedicadas\n  var respostas = data.respostas || [];\n  var resumoGeral = [];\n  respostas.forEach(function(r, i) {\n    var pilarTxt = r.pilar ? \"[\" + r.pilar + \"] \" : \"\";\n    var perguntaTxt = r.pergunta || r.question || (\"Pergunta \" + (i + 1));\n    var respostaTxt = (r.txt || r.text || r.resposta || \"\") + \" (\" + (r.score !== undefined ? r.score : 0) + \" pts)\";\n    var pHeader = \"P\" + (i + 1) + \": \" + pilarTxt + perguntaTxt;\n    map[pHeader] = respostaTxt;\n    resumoGeral.push(\"P\" + (i + 1) + \". \" + pilarTxt + perguntaTxt + \"\\n➜ Resposta: \" + respostaTxt);\n  });\n  \n  map[\"Resumo Geral\"] = resumoGeral.join(\"\\n\\n\");\n  map[\"Status_CRM\"] = (data.status_crm || \"novo\").toLowerCase();\n  return map;\n}\n\nfunction criarCabecalhosDinamicos(sheet, leadMap) {\n  var headers = Object.keys(leadMap);\n  sheet.appendRow(headers);\n  var headerRange = sheet.getRange(1, 1, 1, headers.length);\n  headerRange.setBackground(\"#0f172a\")\n             .setFontColor(\"#ffffff\")\n             .setFontWeight(\"bold\")\n             .setFontSize(10)\n             .setHorizontalAlignment(\"center\")\n             .setWrap(true);\n  sheet.setFrozenRows(1);\n  sheet.setRowHeight(1, 45);\n}\n\nfunction garantirColunasExistentes(sheet, leadMap) {\n  var lastCol = sheet.getLastColumn();\n  if (lastCol === 0) return;\n  var existingHeaders = sheet.getRange(1, 1, 1, lastCol).getValues()[0];\n  var existingMap = {};\n  existingHeaders.forEach(function(h) { existingMap[(h || \"\").toString().toLowerCase().trim()] = true; });\n  \n  var novasColunas = [];\n  for (var k in leadMap) {\n    if (k === \"Resumo Geral\") continue;\n    if (!existingMap[k.toLowerCase().trim()]) {\n      novasColunas.push(k);\n    }\n  }\n  \n  if (novasColunas.length > 0) {\n    novasColunas.forEach(function(nc) {\n      sheet.insertColumnBefore(lastCol);\n      sheet.getRange(1, lastCol).setValue(nc)\n           .setBackground(\"#0f172a\")\n           .setFontColor(\"#ffffff\")\n           .setFontWeight(\"bold\")\n           .setFontSize(10)\n           .setHorizontalAlignment(\"center\")\n           .setWrap(true);\n      lastCol++;\n    });\n  }\n}\n\n// ============================================================================\n// HOSPEDAGEM & PUBLICAÇÃO DE QUALIFICADORES LST (HTML DIRETO NA NUVEM)\n// ============================================================================\n\nfunction salvarEPublicarLST(params, e) {\n  try {\n    var htmlContent = (params.htmlContent || params.html || \"\").trim();\n    if (!htmlContent) {\n      return responderJSON({ success: false, message: \"Conteúdo HTML não informado para publicação.\" }, e);\n    }\n\n    var lstId = (params.lstId || params.slug || \"ativo\").toLowerCase().replace(/[^a-z0-9_-]/g, \"\");\n    var fileName = \"lst_publicado_\" + lstId + \".html\";\n\n    var file = null;\n    try {\n      var files = DriveApp.getFilesByName(fileName);\n      var updated = 0;\n      while (files.hasNext()) {\n        file = files.next();\n        file.setContent(htmlContent);\n        file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);\n        updated++;\n      }\n      if (updated === 0) {\n        file = DriveApp.createFile(fileName, htmlContent, MimeType.HTML);\n        file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);\n      }\n    } catch(driveErr) {}\n\n    // Sempre salva redundante na aba oculta _LST_STORAGE_ da planilha\n    salvarHtmlNaAba(lstId, htmlContent);\n\n    var webAppUrl = ScriptApp.getService().getUrl() || \"\";\n    var liveUrl = webAppUrl ? (webAppUrl + (webAppUrl.indexOf(\"?\") >= 0 ? \"&\" : \"?\") + \"lst=\" + encodeURIComponent(lstId)) : (file ? file.getUrl() : \"\");\n\n    return responderJSON({\n      success: true,\n      url: liveUrl,\n      lstId: lstId,\n      message: \"Qualificador LST publicado com sucesso no Google Apps Script!\"\n    }, e);\n  } catch (err) {\n    return responderJSON({ success: false, message: \"Erro ao publicar LST: \" + err.toString() }, e);\n  }\n}\n\nfunction salvarHtmlNaAba(lstId, htmlContent) {\n  try {\n    var ss = SpreadsheetApp.getActiveSpreadsheet();\n    var sheet = ss.getSheetByName(\"_LST_STORAGE_\");\n    if (!sheet) {\n      sheet = ss.insertSheet(\"_LST_STORAGE_\");\n      sheet.appendRow([\"ID\", \"PARTE\", \"TOTAL_PARTES\", \"DADOS_BASE64\", \"Atualizado_Em\"]);\n      try { sheet.hideSheet(); } catch(he) {}\n    }\n\n    // Limpa registros anteriores deste lstId para manter a planilha limpa e leve\n    var data = sheet.getDataRange().getValues();\n    for (var i = data.length - 1; i >= 1; i--) {\n      if (data[i][0] === lstId) {\n        sheet.deleteRow(i + 1);\n      }\n    }\n\n    var base64 = Utilities.base64Encode(Utilities.newBlob(htmlContent).getBytes());\n    var chunkSize = 40000; // Limite seguro por célula (máximo suportado pelo Sheets é 50.000)\n    var totalChunks = Math.ceil(base64.length / chunkSize);\n    var dataHora = Utilities.formatDate(new Date(), \"GMT-3\", \"dd/MM/yyyy HH:mm:ss\");\n\n    for (var c = 0; c < totalChunks; c++) {\n      var chunk = base64.substring(c * chunkSize, (c + 1) * chunkSize);\n      sheet.appendRow([lstId, c + 1, totalChunks, chunk, dataHora]);\n    }\n\n    var webAppUrl = ScriptApp.getService().getUrl() || \"\";\n    var liveUrl = webAppUrl ? (webAppUrl + (webAppUrl.indexOf(\"?\") >= 0 ? \"&\" : \"?\") + \"lst=\" + encodeURIComponent(lstId)) : \"\";\n    return {\n      success: true,\n      url: liveUrl,\n      lstId: lstId,\n      message: \"Qualificador salvo com sucesso na planilha!\"\n    };\n  } catch(e) {\n    return { success: false, message: \"Erro no armazenamento: \" + e.toString() };\n  }\n}\n\nfunction servirHtmlLST(lstId, onlyIfFound) {\n  try {\n    var cleanId = (lstId || \"ativo\").toLowerCase().replace(/[^a-z0-9_-]/g, \"\");\n    var fileName = \"lst_publicado_\" + cleanId + \".html\";\n\n    // 1. Prioridade: busca na aba de armazenamento oculta _LST_STORAGE_\n    var ss = SpreadsheetApp.getActiveSpreadsheet();\n    var sheet = ss.getSheetByName(\"_LST_STORAGE_\");\n    if (sheet) {\n      var data = sheet.getDataRange().getValues();\n      var chunksMap = {};\n\n      for (var i = 1; i < data.length; i++) {\n        var rowId = String(data[i][0] || \"\").toLowerCase().trim();\n        if (rowId === cleanId || cleanId === \"ativo\" || !cleanId) {\n          var targetKey = rowId || \"ativo\";\n          if (!chunksMap[targetKey]) chunksMap[targetKey] = [];\n          \n          // Formato novo com chunking (col 1: ID, col 2: PARTE, col 3: TOTAL, col 4: DADOS)\n          if (data[i].length >= 4 && !isNaN(Number(data[i][1])) && data[i][3]) {\n            chunksMap[targetKey].push({\n              part: Number(data[i][1]),\n              data: String(data[i][3])\n            });\n          } else if (data[i][1]) {\n            // Formato legado sem chunking (col 1: ID, col 2: BASE64)\n            chunksMap[targetKey].push({\n              part: 1,\n              data: String(data[i][1])\n            });\n          }\n        }\n      }\n\n      // Se encontrou dados para o ID solicitado (ou para o último publicado)\n      var matchedKey = chunksMap[cleanId] ? cleanId : Object.keys(chunksMap).pop();\n      if (matchedKey && chunksMap[matchedKey] && chunksMap[matchedKey].length > 0) {\n        var parts = chunksMap[matchedKey];\n        parts.sort(function(a, b) { return a.part - b.part; });\n        var fullBase64 = parts.map(function(p) { return p.data; }).join(\"\");\n        var bytes = Utilities.base64Decode(fullBase64);\n        var content = Utilities.newBlob(bytes).getDataAsString();\n\n        return HtmlService.createHtmlOutput(content)\n          .setTitle(\"Qualificador LST\")\n          .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)\n          .addMetaTag(\"viewport\", \"width=device-width, initial-scale=1.0\");\n      }\n    }\n\n    // 2. Fallback no Google Drive\n    try {\n      var files = DriveApp.getFilesByName(fileName);\n      if (files.hasNext()) {\n        var content = files.next().getBlob().getDataAsString();\n        return HtmlService.createHtmlOutput(content)\n          .setTitle(\"Qualificador LST\")\n          .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)\n          .addMetaTag(\"viewport\", \"width=device-width, initial-scale=1.0\");\n      }\n    } catch(driveErr) {}\n  } catch(e) {}\n\n  if (onlyIfFound) return null;\n\n  return HtmlService.createHtmlOutput(\n    \"<div style='font-family:system-ui,-apple-system,sans-serif;padding:50px 20px;text-align:center;background:#090d16;color:#f1f5f9;min-height:100vh;box-sizing:border-box;'>\" +\n    \"<div style='max-width:520px;margin:30px auto;background:#111827;padding:36px;border-radius:20px;border:1px solid #1f2937;box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);'>\" +\n    \"<div style='font-size:36px;margin-bottom:12px;'>⚡</div>\" +\n    \"<h2 style='color:#38bdf8;margin:0 0 8px 0;font-size:22px;font-weight:800;'>FNW LST Webhook Master v5.7.3</h2>\" +\n    \"<p style='color:#94a3b8;font-size:14px;line-height:1.6;margin-bottom:20px;'>O Webhook e CRM estão <strong style='color:#34d399;'>ONLINE e 100% ativos</strong> nesta planilha!</p>\" +\n    \"<div style='background:#1f2937;padding:14px;border-radius:12px;border:1px solid #374151;text-align:left;font-size:12px;color:#cbd5e1;line-height:1.5;'>\" +\n    \"<div>✓ <strong>Receptor de Leads:</strong> Ativo</div>\" +\n    \"<div>✓ <strong>Sincronização de CRM:</strong> Ativa</div>\" +\n    \"<div>✓ <strong>Hospedagem Web:</strong> Ativa</div>\" +\n    \"</div>\" +\n    \"<p style='color:#64748b;font-size:11px;margin-top:20px;'>Nenhum qualificador encontrado com este ID. Publique através do Studio ou verifique a URL.</p>\" +\n    \"</div></div>\"\n  ).setTitle(\"FNW LST Master Webhook\");\n}\n\nfunction responderJSON(objeto, e) {\n  var callback = (e && e.parameter && (e.parameter.callback || e.parameter.prefix));\n  if (callback) {\n    return ContentService.createTextOutput(callback + \"(\" + JSON.stringify(objeto) + \")\")\n      .setMimeType(ContentService.MimeType.JAVASCRIPT);\n  }\n  return ContentService.createTextOutput(JSON.stringify(objeto))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n";
 
 function openGoogleAppsScriptModal() {
   const codeArea = document.getElementById('gas-script-code-area');
@@ -17827,7 +17879,7 @@ function buildFullWorkspaceBundle() {
     format: "FNW_LST_FULL_BACKUP",
     type: "lst_full_workspace_backup",
     exportedAt: new Date().toISOString(),
-    system: "LST Studio Core v5.7.1 (FNW Ecosystem)",
+    system: "LST Studio Core v5.7.3 (FNW Ecosystem)",
     activeModelId: currentActiveModelId || 'native_fnw',
     activeConfig: JSON.parse(JSON.stringify(currentConfig)),
     galleryModels: allModels,
@@ -19009,6 +19061,16 @@ function populateFormFromConfig() {
   // Sincroniza Diretrizes Educativas & Drawer
   const dr = normalizeDrawer(currentConfig.drawer, currentConfig.drawerText);
   currentConfig.drawer = dr;
+  const elShowFab = document.getElementById('cfg-drawer-show-fab');
+  if (elShowFab) {
+    elShowFab.checked = dr.showFab !== false;
+  }
+  if (typeof setDrawerFabStyle === 'function') {
+    setDrawerFabStyle(dr.fabStyle || 'compact', false);
+  }
+  if (typeof setDrawerFabPosition === 'function') {
+    setDrawerFabPosition(dr.fabPosition || 'center', false);
+  }
   const elTitle = document.getElementById('cfg-drawer-title');
   const elVideo = document.getElementById('cfg-drawer-video');
   const elIntro = document.getElementById('cfg-drawer-intro');
@@ -19380,28 +19442,255 @@ function updateHeaderLivePreview() {
   `;
 }
 
+// ==========================================
+// MOTOR VETORIAL SVG & SINCRONIZAÇÃO DE CORES (v5.7.3)
+// ==========================================
+function hexToHsl(hex) {
+  hex = (hex || '').replace(/^#/, '');
+  if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+  const num = parseInt(hex, 16);
+  if (isNaN(num)) return { h: 210, s: 100, l: 50 };
+  const r = (num >> 16) & 255;
+  const g = (num >> 8) & 255;
+  const b = num & 255;
+  const rNorm = r / 255, gNorm = g / 255, bNorm = b / 255;
+  const max = Math.max(rNorm, gNorm, bNorm), min = Math.min(rNorm, gNorm, bNorm);
+  let h, s, l = (max + min) / 2;
+  if (max === min) {
+    h = s = 0;
+  } else {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case rNorm: h = (gNorm - bNorm) / d + (gNorm < bNorm ? 6 : 0); break;
+      case gNorm: h = (bNorm - rNorm) / d + 2; break;
+      case bNorm: h = (rNorm - gNorm) / d + 4; break;
+    }
+    h /= 6;
+  }
+  return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+}
+
+function hslToHex(h, s, l) {
+  h = (h % 360 + 360) % 360;
+  s = Math.max(0, Math.min(100, s)) / 100;
+  l = Math.max(0, Math.min(100, l)) / 100;
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+  const m = l - c / 2;
+  let r = 0, g = 0, b = 0;
+  if (h >= 0 && h < 60) { r = c; g = x; b = 0; }
+  else if (h >= 60 && h < 120) { r = x; g = c; b = 0; }
+  else if (h >= 120 && h < 180) { r = 0; g = c; b = x; }
+  else if (h >= 180 && h < 240) { r = 0; g = x; b = c; }
+  else if (h >= 240 && h < 300) { r = x; g = 0; b = c; }
+  else if (h >= 300 && h < 360) { r = c; g = 0; b = x; }
+  const toHex = (n) => Math.round((n + m) * 255).toString(16).padStart(2, '0');
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
+function isNeutralColor(colorStr) {
+  if (!colorStr) return true;
+  const c = colorStr.toLowerCase().trim();
+  if (['none', 'transparent', 'inherit', 'currentcolor', 'white', 'black'].includes(c)) return true;
+  if (c.startsWith('url(')) return true;
+  let hex = c.replace(/^(%23|#)/, '');
+  if (!/^[0-9a-f]{3,8}$/i.test(hex)) return false;
+  const { s, l } = hexToHsl(hex);
+  if (s < 12) return true;
+  if (l < 12 || l > 92) return true;
+  return false;
+}
+
+function isSvgLogo(logoStr) {
+  if (typeof logoStr !== 'string') return false;
+  const s = logoStr.trim();
+  return s.startsWith('data:image/svg+xml') || s.startsWith('<svg') || s.endsWith('.svg');
+}
+
+function replaceSvgColors(svgStr, newPrimaryHex) {
+  if (!svgStr || typeof svgStr !== 'string' || !newPrimaryHex) return svgStr;
+  let cleanHex = newPrimaryHex.startsWith('#') ? newPrimaryHex : ('#' + newPrimaryHex);
+  if (!/^#[0-9a-f]{3,8}$/i.test(cleanHex)) return svgStr;
+  
+  const hsl = hexToHsl(cleanHex);
+  const primaryLight = hslToHex(hsl.h, Math.max(10, hsl.s - 5), Math.min(92, hsl.l + 22));
+
+  let isDataUri = svgStr.startsWith('data:image/svg+xml');
+  let prefix = '';
+  let content = svgStr;
+
+  if (isDataUri) {
+    const commaIdx = svgStr.indexOf(',');
+    if (commaIdx !== -1) {
+      prefix = svgStr.substring(0, commaIdx + 1);
+      const isBase64 = prefix.includes(';base64');
+      const raw = svgStr.substring(commaIdx + 1);
+      if (isBase64) {
+        try {
+          content = atob(raw);
+        } catch(e) {
+          return svgStr;
+        }
+      } else {
+        try {
+          content = decodeURIComponent(raw);
+        } catch(e) {
+          content = raw;
+        }
+      }
+    }
+  }
+
+  // 1. Substituição de stop-color em gradientes
+  content = content.replace(/(<stop\b[^>]*\bstop-color=['"])([^'"]+)(['"][^>]*>)/gi, function(m, p1, color, p3) {
+    if (isNeutralColor(color)) return m;
+    const isMid = /offset=['"](4\d%|5\d%|60%|0\.4|0\.5|0\.6)/i.test(m);
+    return p1 + (isMid ? primaryLight : cleanHex) + p3;
+  });
+
+  // 2. Substituição de stroke e fill não-neutros
+  content = content.replace(/\b(stroke|fill)=(['"])(%23[0-9a-fA-F]{3,8}|#[0-9a-fA-F]{3,8}|rgb\([^)]+\)|[a-zA-Z]+)\2/gi, function(m, attr, q, color) {
+    if (isNeutralColor(color)) return m;
+    return attr + '=' + q + cleanHex + q;
+  });
+
+  // 3. Substituição em estilos inline
+  content = content.replace(/style=['"]([^'"]+)['"]/gi, function(m, styleContent) {
+    let replacedStyle = styleContent.replace(/\b(stroke|fill|stop-color)\s*:\s*(%23[0-9a-fA-F]{3,8}|#[0-9a-fA-F]{3,8})/gi, function(sm, prop, color) {
+      if (isNeutralColor(color)) return sm;
+      return prop + ':' + cleanHex;
+    });
+    return "style='" + replacedStyle + "'";
+  });
+
+  if (isDataUri) {
+    if (prefix.includes(';base64')) {
+      return prefix + btoa(content);
+    } else {
+      let safeUri = content.replace(/#/g, '%23');
+      return 'data:image/svg+xml;utf8,' + safeUri;
+    }
+  }
+  return content;
+}
+
+function buildModernSvgLogoDataUri(brandName, primaryColor) {
+  const brand = (brandName || 'Sua Marca').trim();
+  const initials = brand.split(/\s+/).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'LST';
+  const primary = primaryColor || '#0070F3';
+  const hsl = hexToHsl(primary);
+  const primaryLight = hslToHex(hsl.h, Math.max(10, hsl.s - 5), Math.min(92, hsl.l + 20));
+  
+  const safeBrand = brand.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const safeInitials = initials.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 64' width='320' height='64' fill='none'>
+  <defs>
+    <linearGradient id='lstLogoGrad' x1='0%' y1='0%' x2='100%' y2='100%'>
+      <stop offset='0%' stop-color='${primary}'/>
+      <stop offset='100%' stop-color='${primaryLight}'/>
+    </linearGradient>
+  </defs>
+  <rect x='4' y='8' width='48' height='48' rx='14' fill='url(#lstLogoGrad)'/>
+  <text x='28' y='39' font-family='system-ui, -apple-system, sans-serif' font-size='20' font-weight='900' fill='#ffffff' text-anchor='middle'>${safeInitials}</text>
+  <text x='64' y='39' font-family='system-ui, -apple-system, sans-serif' font-size='22' font-weight='800' letter-spacing='-0.5' fill='#ffffff'>${safeBrand}</text>
+</svg>`;
+  return 'data:image/svg+xml;utf8,' + svg.replace(/#/g, '%23');
+}
+
+function generateSvgLogoForBrand() {
+  const brandName = (currentConfig.brandName || 'Sua Marca').trim();
+  const primary = currentConfig.primaryColor || '#0070F3';
+  const svgData = buildModernSvgLogoDataUri(brandName, primary);
+  currentConfig.logoUrl = svgData;
+  const input = document.getElementById('cfg-logoUrl');
+  if (input) input.value = svgData;
+  updateLogoPreviewUI(svgData);
+  refreshPreview();
+  showToast(`Logo SVG vetorial gerado para "${brandName}" alinhado à cor ${primary}!`);
+}
+
+function syncSvgLogoWithPrimaryColor(newColor) {
+  if (!currentConfig.logoUrl || !isSvgLogo(currentConfig.logoUrl)) return;
+  const updated = replaceSvgColors(currentConfig.logoUrl, newColor);
+  currentConfig.logoUrl = updated;
+  const input = document.getElementById('cfg-logoUrl');
+  if (input && (input.value.startsWith('data:image/svg') || input.value.trim().startsWith('<svg'))) {
+    input.value = updated;
+  }
+  updateLogoPreviewUI(updated);
+}
+
 function handleLogoUpload(input) {
   const file = input.files?.[0];
   if (file) {
-    if (file.size > 2 * 1024 * 1024) {
-      alert("A imagem da logo deve ter no máximo 2MB.");
+    if (file.size > 8 * 1024 * 1024) {
+      alert("A imagem da logo deve ter no máximo 8MB.");
+      return;
+    }
+    const isSvg = file.name.toLowerCase().endsWith('.svg') || file.type === 'image/svg+xml';
+    if (isSvg) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        let rawSvg = e.target.result;
+        let synced = replaceSvgColors(rawSvg, currentConfig.primaryColor || '#0070F3');
+        let dataUri = 'data:image/svg+xml;utf8,' + synced.replace(/#/g, '%23');
+        currentConfig.logoUrl = dataUri;
+        const inputLogo = document.getElementById('cfg-logoUrl');
+        if (inputLogo) inputLogo.value = dataUri;
+        updateLogoPreviewUI(dataUri);
+        refreshPreview();
+        showToast("Logo SVG carregada e sincronizada com a cor primária!");
+      };
+      reader.readAsText(file);
       return;
     }
     const reader = new FileReader();
     reader.onload = (e) => {
-      const dataUrl = e.target.result;
-      currentConfig.logoUrl = dataUrl;
-      document.getElementById('cfg-logoUrl').value = dataUrl;
-      updateLogoPreviewUI(dataUrl);
-      refreshPreview();
-      showToast("Logo carregada com sucesso!");
+      const img = new Image();
+      img.onload = () => {
+        // Redimensiona inteligentemente via Canvas para manter alta resolução sem sobrecarregar a memória
+        const maxW = 500;
+        const maxH = 260;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxW || h > maxH) {
+          const ratio = Math.min(maxW / w, maxH / h);
+          w = Math.round(w * ratio);
+          h = Math.round(h * ratio);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        const optimizedDataUrl = canvas.toDataURL('image/png', 0.92);
+
+        currentConfig.logoUrl = optimizedDataUrl;
+        const inputLogo = document.getElementById('cfg-logoUrl');
+        if (inputLogo) inputLogo.value = optimizedDataUrl;
+        updateLogoPreviewUI(optimizedDataUrl);
+        refreshPreview();
+        showToast("Logo carregada e otimizada com sucesso!");
+      };
+      img.src = e.target.result;
     };
     reader.readAsDataURL(file);
   }
 }
 
 function updateLogoFromInput(val) {
-  currentConfig.logoUrl = val.trim();
+  let v = (val || '').trim();
+  if (v.startsWith('<svg') && v.endsWith('</svg>')) {
+    v = 'data:image/svg+xml;utf8,' + v.replace(/#/g, '%23');
+    const inputLogo = document.getElementById('cfg-logoUrl');
+    if (inputLogo) inputLogo.value = v;
+  }
+  if (isSvgLogo(v)) {
+    v = replaceSvgColors(v, currentConfig.primaryColor || '#0070F3');
+  }
+  currentConfig.logoUrl = v;
   updateLogoPreviewUI(currentConfig.logoUrl);
   refreshPreview();
 }
@@ -19444,6 +19733,7 @@ function updateColorField(key, val, syncTargetId) {
     currentConfig.primaryColor = val;
     document.getElementById('cfg-primaryColor').value = val;
     document.getElementById('cfg-primaryColorPicker').value = val;
+    syncSvgLogoWithPrimaryColor(val);
   }
 
   const target = document.getElementById(syncTargetId);
@@ -19466,6 +19756,7 @@ function updatePrimaryColorFromBranding(val) {
   if (colBtn) colBtn.value = val;
   if (colBtnP) colBtnP.value = val;
 
+  syncSvgLogoWithPrimaryColor(val);
   refreshPreview();
 }
 
@@ -19478,6 +19769,7 @@ function applyColorTheme(themeKey) {
     document.getElementById('cfg-primaryColor').value = th.primary;
     document.getElementById('cfg-primaryColorPicker').value = th.primary;
     syncColorInputs(th);
+    syncSvgLogoWithPrimaryColor(th.primary);
     refreshPreview();
     showToast(`Tema aplicado: ${themeKey.replace('_', ' ').toUpperCase()}`);
   }
@@ -19690,9 +19982,57 @@ function updateCompanyFromInputs() {
 
 function updateConfigFromInputs() {
   const getV = (id, fallback = '') => document.getElementById(id)?.value ?? fallback;
+
+  // 1. Marca e Identidade
   currentConfig.brandName = getV('cfg-brandName', currentConfig.brandName || '');
   currentConfig.headerBadgeText = getV('cfg-headerBadgeText', currentConfig.headerBadgeText !== undefined ? currentConfig.headerBadgeText : 'LST Diagnostic');
-  currentConfig.primaryColor = getV('cfg-primaryColor', currentConfig.primaryColor || '#0070F3');
+  
+  // 2. Cor Primária & Botão CTA
+  const priCol = getV('cfg-primaryColor', currentConfig.primaryColor || '#0070F3');
+  currentConfig.primaryColor = priCol;
+  if (!currentConfig.styles) currentConfig.styles = normalizeStyles(null);
+  if (!currentConfig.styles.colors) currentConfig.styles.colors = Object.assign({}, DEFAULT_COLORS);
+  currentConfig.styles.colors.primary = priCol;
+
+  // 3. Logo e Cabeçalho
+  const logoInputVal = getV('cfg-logoUrl', currentConfig.logoUrl || '').trim();
+  if (logoInputVal) {
+    currentConfig.logoUrl = logoInputVal;
+  }
+  const logoHNum = parseInt(getV('input-logoHeight-number', getV('cfg-logoHeight', currentConfig.logoHeight || 28)), 10);
+  if (!isNaN(logoHNum) && logoHNum > 0) {
+    currentConfig.logoHeight = logoHNum;
+  }
+  const bnSize = parseInt(getV('input-brandNameSize-number', getV('cfg-brandNameSize', currentConfig.brandNameSize || 18)), 10);
+  if (!isNaN(bnSize) && bnSize > 0) {
+    currentConfig.brandNameSize = bnSize;
+  }
+  const chkShowBrand = document.getElementById('cfg-showBrandNameWithLogo');
+  if (chkShowBrand) {
+    currentConfig.showBrandNameWithLogo = chkShowBrand.checked;
+  }
+  const activeLayoutBtn = document.querySelector('.header-layout-btn.is-active, .header-layout-btn.active');
+  if (activeLayoutBtn) {
+    currentConfig.headerLayout = activeLayoutBtn.getAttribute('data-layout');
+  }
+  const activeAlignBtn = document.querySelector('.btn-logo-align.is-active, .btn-logo-align.active');
+  if (activeAlignBtn) {
+    currentConfig.logoAlign = activeAlignBtn.getAttribute('data-align');
+  }
+
+  // 4. Todas as Cores da Paleta de Design (col-*)
+  const colorKeys = ['primary', 'bgPage', 'bgCard', 'bgHeader', 'bgBullets', 'bgOptions', 'textMain', 'textSub', 'btnBg', 'btnText'];
+  colorKeys.forEach(k => {
+    const val = getV(`col-${k}`);
+    if (val) {
+      currentConfig.styles.colors[k] = val;
+    }
+  });
+  if (!currentConfig.styles.colors.btnBg) {
+    currentConfig.styles.colors.btnBg = priCol;
+  }
+
+  // 5. WhatsApp e Configurações do Funil
   const wa = getV('cfg-whatsapp', currentConfig.whatsapp || '');
   if (wa !== currentConfig.whatsapp) {
     syncWhatsAppEverywhere(wa);
@@ -19703,6 +20043,7 @@ function updateConfigFromInputs() {
   currentConfig.subheadline = getV('cfg-subheadline', currentConfig.subheadline || '');
   currentConfig.subtext2 = getV('cfg-subtext2', currentConfig.subtext2 || '');
   currentConfig.ctaText = getV('cfg-ctaText', 'EXPERIMENTAR AGORA ›');
+
   syncTrackingInputs();
   updateHeaderLivePreview();
   refreshPreview();
@@ -19711,6 +20052,20 @@ function updateConfigFromInputs() {
 
 function updateDrawerFromInputs() {
   if (!currentConfig.drawer) currentConfig.drawer = {};
+
+  // v5.7.3: Botão Flutuante Opcional & Estilo Discreto ("+")
+  const elShowFab = document.getElementById('cfg-drawer-show-fab');
+  if (elShowFab) {
+    currentConfig.drawer.showFab = elShowFab.checked;
+    currentConfig.drawer.enabled = true;
+  }
+  if (!currentConfig.drawer.fabStyle) {
+    currentConfig.drawer.fabStyle = 'compact';
+  }
+  if (!currentConfig.drawer.fabPosition) {
+    currentConfig.drawer.fabPosition = 'center';
+  }
+
   currentConfig.drawer.title = (document.getElementById('cfg-drawer-title')?.value || '').trim() || "DIRETRIZES DE ENTRADA & QUALIFICAÇÃO";
   currentConfig.drawer.videoUrl = (document.getElementById('cfg-drawer-video')?.value || '').trim();
   currentConfig.drawer.intro = document.getElementById('cfg-drawer-intro')?.value || '';
@@ -19734,6 +20089,48 @@ function updateDrawerFromInputs() {
   currentConfig.drawer.conclusion = document.getElementById('cfg-drawer-conclusion')?.value || '';
   currentConfig.drawerText = currentConfig.drawer.intro;
   refreshPreview();
+}
+
+function setDrawerFabStyle(style, triggerRefresh = true) {
+  if (!currentConfig.drawer) currentConfig.drawer = {};
+  currentConfig.drawer.fabStyle = (style === 'full') ? 'full' : 'compact';
+
+  const btnCompact = document.getElementById('btn-fab-style-compact');
+  const btnFull = document.getElementById('btn-fab-style-full');
+
+  if (btnCompact && btnFull) {
+    if (currentConfig.drawer.fabStyle === 'compact') {
+      btnCompact.className = 'px-2.5 py-1 rounded text-[11px] font-bold transition flex items-center gap-1 cursor-pointer bg-neutral-800 text-white shadow-sm border border-neutral-700';
+      btnFull.className = 'px-2.5 py-1 rounded text-[11px] font-medium transition flex items-center gap-1 cursor-pointer text-neutral-400 hover:text-white';
+    } else {
+      btnFull.className = 'px-2.5 py-1 rounded text-[11px] font-bold transition flex items-center gap-1 cursor-pointer bg-neutral-800 text-white shadow-sm border border-neutral-700';
+      btnCompact.className = 'px-2.5 py-1 rounded text-[11px] font-medium transition flex items-center gap-1 cursor-pointer text-neutral-400 hover:text-white';
+    }
+  }
+  if (triggerRefresh) {
+    refreshPreview();
+  }
+}
+
+function setDrawerFabPosition(pos, triggerRefresh = true) {
+  if (!currentConfig.drawer) currentConfig.drawer = {};
+  currentConfig.drawer.fabPosition = (pos === 'right') ? 'right' : 'center';
+
+  const btnCenter = document.getElementById('btn-fab-pos-center');
+  const btnRight = document.getElementById('btn-fab-pos-right');
+
+  if (btnCenter && btnRight) {
+    if (currentConfig.drawer.fabPosition === 'center') {
+      btnCenter.className = 'px-2 py-1 rounded text-[11px] font-bold transition flex items-center gap-1 cursor-pointer bg-neutral-800 text-white shadow-sm border border-neutral-700';
+      btnRight.className = 'px-2 py-1 rounded text-[11px] font-medium transition flex items-center gap-1 cursor-pointer text-neutral-400 hover:text-white';
+    } else {
+      btnRight.className = 'px-2 py-1 rounded text-[11px] font-bold transition flex items-center gap-1 cursor-pointer bg-neutral-800 text-white shadow-sm border border-neutral-700';
+      btnCenter.className = 'px-2 py-1 rounded text-[11px] font-medium transition flex items-center gap-1 cursor-pointer text-neutral-400 hover:text-white';
+    }
+  }
+  if (triggerRefresh) {
+    refreshPreview();
+  }
 }
 
 function updateEarlyKnockoutFromInputs() {
@@ -25728,7 +26125,9 @@ function copyCurrentConfigJSON() {
 function generateCompleteHTML(config) {
   const configJSON = JSON.stringify(config.questions, null, 2);
   const escapedBrand = (config.brandName || 'LST Qualifier').replace(/"/g, '&quot;');
-  const escapedLogo = (config.logoUrl || '').replace(/"/g, '&quot;');
+  const rawLogo = config.logoUrl || '';
+  const finalLogo = isSvgLogo(rawLogo) ? replaceSvgColors(rawLogo, config.primaryColor || '#0070F3') : rawLogo;
+  const escapedLogo = finalLogo.replace(/"/g, '&quot;');
   const escapedColor = config.primaryColor || '#0070F3';
   const escapedHeadline = (config.headline || '').replace(/"/g, '&quot;');
   const escapedSubheadline = (config.subheadline || '').replace(/"/g, '&quot;');
@@ -25862,11 +26261,61 @@ function generateCompleteHTML(config) {
     </div>
   `).join('');
 
+  // v5.7.3: Botão Flutuante de Diretrizes / FAQ Opcional, Centralizado & Discreto (SVG "+")
+  const showFabBtn = dr.showFab !== false && dr.enabled !== false;
+  const isCompactFab = dr.fabStyle !== 'full'; // Default é compacto (apenas "+")
+  const isFabCenter = dr.fabPosition !== 'right'; // Default é centralizado na tela
+
+  const fabPosStyle = isFabCenter
+    ? 'bottom: 18px; left: 50%; transform: translateX(-50%);'
+    : 'bottom: 20px; right: 20px; transform: none;';
+
+  const fabHoverTransform = isFabCenter
+    ? "this.style.transform='translateX(-50%) scale(1.1)'; this.style.filter='brightness(1.15)';"
+    : "this.style.transform='scale(1.1)'; this.style.filter='brightness(1.15)';";
+
+  const fabOutTransform = isFabCenter
+    ? "this.style.transform='translateX(-50%) scale(1)'; this.style.filter='none';"
+    : "this.style.transform='scale(1)'; this.style.filter='none';";
+
+  let fabButtonHTML = '';
+  if (showFabBtn) {
+    if (isCompactFab) {
+      fabButtonHTML = `
+<!-- BOTÃO FLUTUANTE DE DIRETRIZES / DRAWER EDUCATIVO (DISCRETO & CENTRALIZADO "+") (v5.7.3) -->
+<button id="btn-fab-open-drawer" onclick="openDrawer()" aria-label="Abrir Guia &amp; FAQ" title="Abrir Guia Educativo &amp; FAQ (+)" style="position: fixed; ${fabPosStyle} z-index: 99998; width: 44px; height: 44px; border-radius: 50%; background: var(--plug-primary, #002f6c); color: #ffffff; border: 2px solid rgba(255,255,255,0.45); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 22px rgba(0,0,0,0.55); cursor: pointer; backdrop-filter: blur(8px); transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;" onmouseover="${fabHoverTransform}" onmouseout="${fabOutTransform}">
+  <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none" style="display: block; pointer-events: none;">
+    <line x1="12" y1="5" x2="12" y2="19"></line>
+    <line x1="5" y1="12" x2="19" y2="12"></line>
+  </svg>
+</button>`;
+    } else {
+      fabButtonHTML = `
+<!-- BOTÃO FLUTUANTE DE DIRETRIZES / DRAWER EDUCATIVO (COMPLETO & POSICIONADO) (v5.7.3) -->
+<button id="btn-fab-open-drawer" onclick="openDrawer()" aria-label="Abrir Guia &amp; FAQ" title="Abrir Guia Educativo &amp; FAQ (+)" style="position: fixed; ${fabPosStyle} z-index: 99998; background: var(--plug-primary, #002f6c); color: #ffffff; border: 2px solid rgba(255,255,255,0.35); border-radius: 50px; padding: 10px 18px; font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.55); cursor: pointer; backdrop-filter: blur(8px); transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;" onmouseover="${fabHoverTransform}" onmouseout="${fabOutTransform}">
+  <span style="font-size: 16px;">📖</span>
+  <span>Guia &amp; FAQ</span>
+  <span style="background: rgba(255,255,255,0.25); border-radius: 50%; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center;">
+    <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none" style="display: block; pointer-events: none;">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+  </span>
+</button>`;
+    }
+  }
+
   const st = normalizeStyles(config.styles);
   const m = st.mobile;
   const t = st.tablet;
   const d = st.desktop;
-  const cols = st.colors || DEFAULT_COLORS;
+  const cols = Object.assign({}, DEFAULT_COLORS, (st && st.colors) ? st.colors : {});
+  if (config.primaryColor) {
+    cols.primary = config.primaryColor;
+    if (!st.colors?.btnBg || st.colors.btnBg === DEFAULT_COLORS.btnBg) {
+      cols.btnBg = config.primaryColor;
+    }
+  }
 
   const comp = config.company || {};
   const showFooter = comp.showFooter !== false;
@@ -26514,7 +26963,7 @@ ${trk.gtmId ? `<!-- Google Tag Manager (noscript) -->
     <div class="flex flex-col" style="gap:var(--elem-gap);" id="options-container"></div>
     <div class="mt-8 flex items-center justify-between">
       <button class="text-sm font-bold uppercase tracking-wider invisible flex items-center gap-2" style="color:var(--plug-text-sub);cursor:pointer;background:0 0;border:none" id="btn-prev" onclick="prevQuestion()">Voltar</button>
-      <button class="px-10 py-3.5 btn-action text-sm" disabled id="btn-next" onclick="nextQuestion()">PRÓXIMA →</button>
+      <button class="px-10 py-3.5 btn-action text-sm" disabled id="btn-next" onclick="nextQuestion()" style="opacity:0.35;cursor:not-allowed;">PRÓXIMA →</button>
     </div>
   </div>
 
@@ -26647,6 +27096,8 @@ ${leadFormFieldsHTML}      <button class="w-full py-4 btn-action mt-2 shadow-xl"
     </div>
   </div>
 </div>
+
+${fabButtonHTML}
 
 <!-- DRAWER CONSULTIVO / EDUCATIVO MOBILE BOTTOM-SHEET -->
 <div id="drawer-educativo" onclick="if(event.target===this)closeDrawer()">
@@ -27196,7 +27647,13 @@ function renderQuestion() {
     container.appendChild(div);
   });
   document.getElementById('btn-prev').style.visibility = currentStep === 0 ? 'hidden' : 'visible';
-  document.getElementById('btn-next').disabled = false;
+  var hasAnswer = userScores[currentStep] !== undefined;
+  var btnNext = document.getElementById('btn-next');
+  if (btnNext) {
+    btnNext.disabled = !hasAnswer;
+    btnNext.style.opacity = hasAnswer ? '1' : '0.35';
+    btnNext.style.cursor = hasAnswer ? 'pointer' : 'not-allowed';
+  }
 
   let currentChoice = userScores[currentStep];
   if (currentChoice && currentChoice.isOther) {
@@ -27210,9 +27667,31 @@ function renderQuestion() {
 }
 
 function nextQuestion() {
-  if (userScores[currentStep] === undefined && questions[currentStep] && questions[currentStep].options && questions[currentStep].options.length > 0) {
-    var defaultOpt = questions[currentStep].options[0];
-    userScores[currentStep] = { index: 0, score: defaultOpt.score, txt: defaultOpt.txt, pilar: questions[currentStep].pilar, pergunta: questions[currentStep].question, isKnockout: !!defaultOpt.isKnockout };
+  if (userScores[currentStep] === undefined) {
+    var optContainer = document.getElementById('options-container');
+    if (optContainer) {
+      optContainer.style.transition = 'transform 0.08s ease';
+      optContainer.style.transform = 'translateX(-8px)';
+      setTimeout(function() {
+        optContainer.style.transform = 'translateX(8px)';
+        setTimeout(function() {
+          optContainer.style.transform = 'translateX(-4px)';
+          setTimeout(function() {
+            optContainer.style.transform = 'translateX(4px)';
+            setTimeout(function() {
+              optContainer.style.transform = 'none';
+            }, 60);
+          }, 60);
+        }, 60);
+      }, 60);
+    }
+    var btnNext = document.getElementById('btn-next');
+    if (btnNext) {
+      btnNext.disabled = true;
+      btnNext.style.opacity = '0.35';
+      btnNext.style.cursor = 'not-allowed';
+    }
+    return;
   }
 
   // Verificação de Rota de Desqualificação Antecipada (P1 a P3)
@@ -28562,7 +29041,7 @@ function handleModelsActionSelect(selectEl) {
 
 
 // ============================================================================
-// HUB DE ENTRADA DE LEADS (v5.7.1 DUAL IMPORT: DIRETO OU IA KIT)
+// HUB DE ENTRADA DE LEADS (v5.7.3 DUAL IMPORT: DIRETO OU IA KIT)
 // ============================================================================
 function openPasteLeadHubModal() {
   const modal = document.getElementById('modal-paste-lead-hub');
@@ -28861,6 +29340,16 @@ function openPublishHubModal() {
     const inputUrl = document.getElementById('modal-utm-base-url');
     if (inputUrl && !inputUrl.value) {
       inputUrl.value = 'https://qualificador.meusite.com.br';
+    }
+    const inputGas = document.getElementById('input-pub-gas-endpoint');
+    if (inputGas) {
+      const sheets = getNormalizedWebhooksList();
+      const activeSheet = sheets[activeLeadsSheetIndex] || {};
+      let curUrl = (activeSheet.url || currentConfig.webhookUrl || currentConfig.webhook || '').trim();
+      if (!curUrl || curUrl.includes('AKfycbzOQke') || curUrl.includes('AKfycbwhw')) {
+        curUrl = 'https://script.google.com/macros/s/AKfycby9YpRN5cwZWh8stTUsMegwvjWOdzRaSircwjq6j7E1Rjx20Vjwteqc6KAaVx8R4hZoQg/exec';
+      }
+      inputGas.value = curUrl;
     }
   }
 }
@@ -30489,7 +30978,7 @@ function saveActiveSheetConfigFromModal() {
 
 
 // =============================================================================
-// FNW LST ECOSYSTEM v5.7.1 - GUIA INTERATIVO DO CONSTRUTOR (ONBOARDING OVERLAY)
+// FNW LST ECOSYSTEM v5.7.3 - GUIA INTERATIVO DO CONSTRUTOR (ONBOARDING OVERLAY)
 // =============================================================================
 const ONBOARDING_STEPS_DATA = [
   {
@@ -30706,7 +31195,7 @@ function renderOnboardingStep() {
   }
 }
 
-// Utilitários de navegação suave e destaque visual para o Estúdio (v5.7.1)
+// Utilitários de navegação suave e destaque visual para o Estúdio (v5.7.3)
 function scrollToStudioSection(targetEl) {
   if (!targetEl) return;
   const scrollContainer = document.getElementById('panel-editor-scroll') || document.getElementById('advanced-mode-wrapper') || window;
@@ -30867,10 +31356,10 @@ async function publishToGoogleAppsScript() {
   const originalHtml = btn ? btn.innerHTML : '';
   if (btn) {
     btn.disabled = true;
-    btn.innerHTML = '<span>⏳</span> <span>Publicando no Google Apps Script...</span>';
+    btn.innerHTML = '<span>⏳</span> <span>(1/3) Compilando qualificador ativo...</span>';
   }
 
-  showToast('🚀 Preparando publicação via Google Apps Script...');
+  showToast('🚀 Preparando publicação do qualificador ativo...');
 
   try {
     updateConfigFromInputs();
@@ -30879,31 +31368,30 @@ async function publishToGoogleAppsScript() {
     const rawHtml = generateCompleteHTML(currentConfig);
     const minified = minifyHtmlContent(rawHtml);
 
-    // Obtém URL do Apps Script
-    const sheets = getNormalizedWebhooksList();
-    const activeSheet = sheets[activeLeadsSheetIndex] || {};
-    let gasEndpoint = (activeSheet.url || currentConfig.webhookUrl || currentConfig.webhook || '').trim();
+    // Obtém URL do Apps Script (priorizando o input oficial visível e atualizando links legados)
+    const inputEndpoint = document.getElementById('input-pub-gas-endpoint');
+    let gasEndpoint = (inputEndpoint && inputEndpoint.value.trim()) ? inputEndpoint.value.trim() : '';
 
-    if (!gasEndpoint || !gasEndpoint.includes('script.google.com')) {
-      const prompted = prompt(
-        'Para publicar gratuitamente no Google Apps Script, insira a URL do seu Web App (terminada em /exec):\n\n' +
-        'Dica: Ela é obtida na sua Planilha Google em: Extensões > Apps Script > Implantar > Nova Implantação > App da Web (Quem pode acessar: Qualquer pessoa).',
-        gasEndpoint
-      );
-      if (!prompted || !prompted.trim()) {
-        showToast('ℹ️ Publicação cancelada. É necessária a URL do Web App para hospedar online.');
-        return;
-      }
-      gasEndpoint = prompted.trim();
-      if (activeSheet) activeSheet.url = gasEndpoint;
-      currentConfig.webhookUrl = gasEndpoint;
-      if (typeof updateConfigFromInputs === 'function') updateConfigFromInputs();
+    if (!gasEndpoint || gasEndpoint.includes('AKfycbzOQke') || gasEndpoint.includes('AKfycbwhw')) {
+      gasEndpoint = 'https://script.google.com/macros/s/AKfycby9YpRN5cwZWh8stTUsMegwvjWOdzRaSircwjq6j7E1Rjx20Vjwteqc6KAaVx8R4hZoQg/exec';
+      if (inputEndpoint) inputEndpoint.value = gasEndpoint;
     }
 
-    const cleanSlug = (currentConfig.brandName || currentConfig.nomeFantasia || 'lst')
-      .toLowerCase()
-      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9_-]/g, '_');
+    const sheets = getNormalizedWebhooksList();
+    const activeSheet = sheets[activeLeadsSheetIndex] || {};
+    if (activeSheet) activeSheet.url = gasEndpoint;
+    currentConfig.webhookUrl = gasEndpoint;
+    currentConfig.webhook = gasEndpoint;
+    if (typeof updateConfigFromInputs === 'function') updateConfigFromInputs();
+
+    const cleanSlug = (function() {
+      const brandRaw = (currentConfig.brandName || currentConfig.nomeFantasia || 'qualificador').trim();
+      const cleanBrand = brandRaw.split(/[—–-]/)[0].trim() || brandRaw;
+      return cleanBrand.toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '') || 'ativo';
+    })();
 
     const payload = {
       action: 'publicar_lst',
@@ -30914,77 +31402,86 @@ async function publishToGoogleAppsScript() {
       htmlContent: minified
     };
 
-    // Entrega resiliente de payload (garante transmissão ao Google mesmo sob CORS de file:///)
-    enviarPayloadAppsScriptSemCors(gasEndpoint, payload);
+    if (btn) {
+      btn.innerHTML = '<span>⚡</span> <span>(2/3) Transmitindo para a Nuvem do Google...</span>';
+    }
+    showToast('⚡ Transmitindo qualificador para a nuvem do Google...');
 
-    let liveUrl = '';
+    // Entrega confiável de payload ao Google Apps Script
+    let fetchSuccess = false;
     try {
-      const resp = await fetch(gasEndpoint, {
+      await fetch(gasEndpoint, {
         method: 'POST',
+        mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
-      const data = await resp.json();
-      if (data && data.url) {
-        liveUrl = data.url;
-      }
-    } catch (fetchErr) {
-      console.warn('Fetch direto interceptado por CORS (normal em arquivos locais), payload entregue via Form:', fetchErr);
+      fetchSuccess = true;
+    } catch (fe) {
+      console.warn('Fetch direto no-cors falhou, usando canal alternativo:', fe);
+      enviarPayloadAppsScriptSemCors(gasEndpoint, payload);
     }
 
-    if (!liveUrl) {
-      liveUrl = gasEndpoint + (gasEndpoint.includes('?') ? '&' : '?') + 'lst=' + encodeURIComponent(cleanSlug);
+    if (btn) {
+      btn.innerHTML = '<span>☁️</span> <span>(3/3) Gravando na planilha Google...</span>';
     }
+    // Aguarda 1.8s para commit no Sheets
+    await new Promise(r => setTimeout(r, 1800));
+
+    // Monta a URL final oficial do qualificador
+    const liveUrl = gasEndpoint + (gasEndpoint.includes('?') ? '&' : '?') + 'lst=' + encodeURIComponent(cleanSlug);
 
     displayPublishedLiveResult(liveUrl, 'Google Apps Script (Web App Oficial)');
-    showToast('🎉 Qualificador publicado com sucesso no Google Apps Script!');
+    showToast('🎉 Link de Homologação gerado com sucesso!');
 
-    setTimeout(() => {
-      try {
-        if (confirm('🎉 Publicado no Google Apps Script com sucesso!\n\nLink gerado:\n' + liveUrl + '\n\nDeseja abrir a página agora em uma nova aba do navegador para ver e testar?')) {
-          window.open(liveUrl, '_blank');
-        }
-      } catch (e) {
-        console.warn('Auto open prompt error:', e);
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<span>✅</span> <span>Publicado! Abrir Link de Preview ↗</span>';
+      btn.onclick = () => window.open(liveUrl, '_blank');
+    }
+
+    // Tenta abrir suavemente a aba; se bloqueada, o usuário já tem os botões na tela
+    try {
+      const openedWin = window.open(liveUrl, '_blank');
+      if (!openedWin || openedWin.closed || typeof openedWin.closed === 'undefined') {
+        console.info('Aviso: Pop-up interceptado. Use o botão destacado "👉 Abrir no Navegador ↗".');
       }
-    }, 350);
+    } catch (openErr) {
+      console.warn('Tentativa de abertura:', openErr);
+    }
 
   } catch (err) {
     console.error('Erro na publicação Apps Script:', err);
     alert(
       '⚠️ Não foi possível publicar no Google Apps Script:\n\n' +
       (err.message || err.toString()) + '\n\n' +
-      'Verifique se a URL termina em /exec e se o script foi implantado como App da Web com acesso para "Qualquer pessoa".\n\n' +
-      'Alternativa recomendada: use o "Método 2: Baixar Arquivo HTML Pronto" e publique na Vercel gratuitamente em 1 minuto!'
+      'Verifique se a URL termina em /exec e se o script foi implantado como App da Web com acesso para "Qualquer pessoa".'
     );
   } finally {
-    if (btn) {
-      btn.disabled = false;
-      btn.innerHTML = originalHtml || '<span>⚡</span> Publicar no Google Apps Script';
-    }
+    setTimeout(() => {
+      if (btn && btn.innerHTML.includes('Publicado!')) {
+        setTimeout(() => {
+          btn.innerHTML = originalHtml || '<span>⚡</span> Publicar no Google Apps Script';
+          btn.onclick = () => publishToGoogleAppsScript();
+        }, 8000);
+      }
+    }, 100);
   }
 }
 
-// Transmissão de payload para o Google Apps Script sem bloqueio de CORS (v5.7.1)
+// Transmissão de payload para o Google Apps Script sem bloqueio de CORS (v5.7.3)
 function enviarPayloadAppsScriptSemCors(endpointUrl, payload) {
   try {
-    // Canal 1: Fetch direto no-cors (entrega transparente e imediata ao Google Apps Script)
-    try {
-      fetch(endpointUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-    } catch(fe) {}
-
-    // Canal 2: Formulário invisível em iframe oculto (100% suportado, envia campos estruturados)
     let iframe = document.getElementById('hidden_gas_publish_iframe');
     if (!iframe) {
       iframe = document.createElement('iframe');
       iframe.id = 'hidden_gas_publish_iframe';
       iframe.name = 'hidden_gas_publish_iframe';
-      iframe.style.display = 'none';
+      iframe.style.position = 'fixed';
+      iframe.style.width = '1px';
+      iframe.style.height = '1px';
+      iframe.style.bottom = '-100px';
+      iframe.style.opacity = '0.01';
       document.body.appendChild(iframe);
     }
 
@@ -31014,15 +31511,9 @@ function enviarPayloadAppsScriptSemCors(endpointUrl, payload) {
     inputSlug.value = payload.lstId || payload.slug || '';
     form.appendChild(inputSlug);
 
-    const inputHtml = document.createElement('textarea');
-    inputHtml.name = 'htmlContent';
-    inputHtml.style.display = 'none';
-    inputHtml.value = payload.html || payload.htmlContent || '';
-    form.appendChild(inputHtml);
-
     document.body.appendChild(form);
     form.submit();
-    setTimeout(() => { form.remove(); }, 2500);
+    setTimeout(() => { form.remove(); }, 6000);
   } catch (e) {
     console.warn('Erro na transmissão silenciosa ao Apps Script:', e);
   }
@@ -31062,10 +31553,16 @@ function displayPublishedLiveResult(url, provider) {
   if (resultCard) {
     resultCard.classList.remove('hidden');
     resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    resultCard.classList.add('ring-2', 'ring-emerald-400');
+    resultCard.classList.add('ring-4', 'ring-emerald-400');
+    if (linkAnchor) {
+      linkAnchor.classList.add('animate-bounce');
+      setTimeout(() => {
+        linkAnchor.classList.remove('animate-bounce');
+      }, 3500);
+    }
     setTimeout(() => {
-      resultCard.classList.remove('ring-2', 'ring-emerald-400');
-    }, 3000);
+      resultCard.classList.remove('ring-4', 'ring-emerald-400');
+    }, 3500);
   }
 }
 
@@ -31074,8 +31571,18 @@ function copyPublishedLiveUrl() {
   const linkAnchor = document.getElementById('publish-hub-live-link');
   const url = (inputEl && inputEl.value) ? inputEl.value : (linkAnchor ? linkAnchor.href : '');
   if (url) {
-    copyTextToClipboardSafe(url, '🔗 URL de publicação copiada com sucesso!');
+    copyTextToClipboardSafe(url, '🔗 URL de homologação copiada com sucesso!');
   }
+}
+
+function sharePublishedLiveUrlWhatsApp() {
+  const inputEl = document.getElementById('publish-live-url-display');
+  const linkAnchor = document.getElementById('publish-hub-live-link');
+  const url = (inputEl && inputEl.value) ? inputEl.value : (linkAnchor ? linkAnchor.href : '');
+  if (!url) return;
+  const brand = (currentConfig && (currentConfig.brandName || currentConfig.nomeFantasia) ? (currentConfig.brandName || currentConfig.nomeFantasia) : 'seu negócio').trim();
+  const msg = encodeURIComponent(`Olá! Preparei uma prévia interativa do Qualificador LST exclusivo para o ${brand}.\n\nVocê pode testar a experiência completa pelo seu celular no link abaixo:\n${url}`);
+  window.open('https://api.whatsapp.com/send?text=' + msg, '_blank');
 }
 
 // Inicializa o Leads Manager ao carregar o DOM
@@ -31105,7 +31612,7 @@ window.addEventListener('DOMContentLoaded', () => {
         <div class="flex items-center justify-center gap-2">
           <span class="text-2xl font-black text-white tracking-tight leading-none">LST</span>
           <span class="text-2xl font-black text-blue-400 tracking-tight leading-none">Studio</span>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-black font-mono bg-blue-500/20 text-blue-400 border border-blue-500/40 shadow-sm">v5.7.1</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-black font-mono bg-blue-500/20 text-blue-400 border border-blue-500/40 shadow-sm">v5.7.3</span>
         </div>
         <p class="text-neutral-300 text-xs mt-1.5 font-semibold">Autenticação &amp; Gestão de Acesso</p>
       </div>
@@ -31287,7 +31794,7 @@ window.addEventListener('DOMContentLoaded', () => {
           <div>
             <div class="flex items-center gap-2">
               <h3 class="text-base font-black uppercase tracking-wide">Central de Publicação &amp; Links LST</h3>
-              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded font-mono border" style="background: rgba(var(--theme-c1-rgb, 59, 130, 246), 0.15); color: var(--theme-c1, #3b82f6); border-color: rgba(var(--theme-c1-rgb, 59, 130, 246), 0.35);">v5.7.1 Live</span>
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded font-mono border" style="background: rgba(var(--theme-c1-rgb, 59, 130, 246), 0.15); color: var(--theme-c1, #3b82f6); border-color: rgba(var(--theme-c1-rgb, 59, 130, 246), 0.35);">v5.7.3 Live</span>
             </div>
             <p class="text-xs mt-0.5" style="color: var(--text-muted, #94a3b8);">Aprenda a colocar seu qualificador no ar em 1 minuto ou integrá-lo em qualquer site.</p>
           </div>
@@ -31296,7 +31803,7 @@ window.addEventListener('DOMContentLoaded', () => {
       </div>
 
       <!-- CARDS DE MÉTODOS DE PUBLICAÇÃO -->
-      <!-- RESULTADO DA PUBLICAÇÃO AUTOMÁTICA (v5.7.1 High Visibility) -->
+      <!-- RESULTADO DA PUBLICAÇÃO AUTOMÁTICA (v5.7.3 High Visibility) -->
       <div id="publish-hub-live-result" class="p-5 rounded-2xl border hidden space-y-3.5 transition-all shadow-xl" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.5);">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
@@ -31311,8 +31818,11 @@ window.addEventListener('DOMContentLoaded', () => {
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
           <input type="text" id="publish-live-url-display" readonly class="input-field font-mono text-xs flex-1 !py-2.5 !px-3 select-all bg-black/40 border-emerald-500/30 text-emerald-300" onclick="this.select()">
-          <button type="button" onclick="copyPublishedLiveUrl()" class="btn-primary !py-2.5 !px-4 !text-xs font-bold whitespace-nowrap cursor-pointer flex items-center justify-center gap-1.5 shadow">
+          <button type="button" onclick="copyPublishedLiveUrl()" class="btn-primary !py-2.5 !px-3 !text-xs font-bold whitespace-nowrap cursor-pointer flex items-center justify-center gap-1.5 shadow">
             <span>📋 Copiar Link</span>
+          </button>
+          <button type="button" onclick="sharePublishedLiveUrlWhatsApp()" class="btn-primary !bg-emerald-600 hover:!bg-emerald-500 !text-white !py-2.5 !px-3 !text-xs font-bold whitespace-nowrap cursor-pointer flex items-center justify-center gap-1.5 shadow">
+            <span>💬 WhatsApp</span>
           </button>
           <a id="publish-hub-live-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary !bg-emerald-500 hover:!bg-emerald-400 !text-black !py-2.5 !px-4 !text-xs font-black whitespace-nowrap flex items-center justify-center gap-1.5 shadow-lg cursor-pointer">
             <span>👉 Abrir no Navegador ↗</span>
@@ -31347,7 +31857,11 @@ window.addEventListener('DOMContentLoaded', () => {
               <div><strong>Vantagem:</strong> Zero custos, sem cartões e sem limite de créditos do Netlify.</div>
             </div>
           </div>
-          <div class="pt-2 space-y-1.5 border-t" style="border-color: var(--border-color);">
+          <div class="pt-2 space-y-2 border-t" style="border-color: var(--border-color);">
+            <div class="space-y-1">
+              <label class="block text-[10px] font-black uppercase text-blue-400">Endpoint Web App Oficial (/exec):</label>
+              <input type="text" id="input-pub-gas-endpoint" value="https://script.google.com/macros/s/AKfycby9YpRN5cwZWh8stTUsMegwvjWOdzRaSircwjq6j7E1Rjx20Vjwteqc6KAaVx8R4hZoQg/exec" class="input-field font-mono text-[11px] !py-1.5 !px-2.5 w-full bg-black/40 border-neutral-700 text-blue-300" placeholder="https://script.google.com/macros/s/.../exec">
+            </div>
             <button type="button" onclick="publishToGoogleAppsScript()" id="btn-pub-apps-script" class="btn-primary w-full !py-2.5 !px-3 !text-xs font-black uppercase flex items-center justify-center gap-1.5 shadow cursor-pointer">
               <span>⚡</span> Publicar no Google Apps Script
             </button>
@@ -31470,7 +31984,7 @@ window.addEventListener('DOMContentLoaded', () => {
         <button type="button" onclick="closeOnboardingOverlay()" class="tool-btn !p-2 !rounded-xl text-lg cursor-pointer hover:opacity-80" title="Fechar guia">✕</button>
       </div>
 
-      <!-- STEPPER INDICATOR (1 A 6) (v5.7.1) -->
+      <!-- STEPPER INDICATOR (1 A 6) (v5.7.3) -->
       <div class="grid grid-cols-6 gap-1.5 sm:gap-2">
         <button type="button" onclick="goToOnboardingStep(0)" ondblclick="jumpFromOnboardingToStudio()" class="onboard-step-pill p-2 rounded-xl border text-center transition cursor-pointer" id="onboard-pill-0" title="Passo 1: Criação &amp; Dados Gerais (Clique para ver detalhes)">
           <div class="text-[10px] font-mono font-bold">1</div>
@@ -31678,7 +32192,7 @@ window.addEventListener('DOMContentLoaded', () => {
   </div>
 
   <!-- ======================================================== -->
-  <!-- MODAL: HUB DE ENTRADA DE LEADS (v5.7.1 DUAL IMPORT)      -->
+  <!-- MODAL: HUB DE ENTRADA DE LEADS (v5.7.3 DUAL IMPORT)      -->
   <!-- ======================================================== -->
   <div id="modal-paste-lead-hub" class="modal-overlay" onclick="if(event.target===this)closePasteLeadHubModal()">
     <div class="modal-box !max-w-3xl p-5 sm:p-6 space-y-5">
@@ -31691,7 +32205,7 @@ window.addEventListener('DOMContentLoaded', () => {
           </div>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <h3 class="text-base font-black uppercase tracking-wide text-white">Hub de Entrada de Leads — LST Studio v5.7.1</h3>
+              <h3 class="text-base font-black uppercase tracking-wide text-white">Hub de Entrada de Leads — LST Studio v5.7.3</h3>
               <span id="lead-hub-ai-status-badge" class="text-[10px] font-mono px-2.5 py-0.5 rounded-full font-bold border transition-all">
                 <!-- Preenchido dinamicamente por openPasteLeadHubModal() -->
               </span>
